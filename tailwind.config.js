@@ -8,27 +8,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        atelier: {
-          ink: '#08080A',
-          'ink-elevated': '#121216',
-          'ink-card': '#17171D',
-          'ink-border': 'rgba(255, 255, 255, 0.08)',
-          'ink-border-hover': 'rgba(255, 255, 255, 0.18)',
+        nexus: {
+          carbon: '#08090C',
+          surface: '#101217',
+          elevated: '#171A21',
+          border: 'rgba(255, 255, 255, 0.08)',
+          'border-hover': 'rgba(204, 255, 0, 0.4)',
           
-          paper: '#F4F0E8',
-          'paper-surface': '#EDE8DE',
-          'paper-text': '#121215',
+          lime: '#CCFF00',
+          'lime-glow': 'rgba(204, 255, 0, 0.35)',
+          
+          cobalt: '#0066FF',
+          'cobalt-glow': 'rgba(0, 102, 255, 0.35)',
+          
+          paper: '#F5F2EB',
+          'paper-surface': '#ECE8E0',
+          'paper-text': '#111215',
           'paper-secondary': '#5A5852',
-          'paper-muted': '#8A867E',
-          'paper-border': 'rgba(18, 18, 21, 0.12)',
+          'paper-border': 'rgba(17, 18, 21, 0.12)',
           
-          signal: '#FF4400',
-          'signal-bright': '#FF5A1A',
-          'signal-glow': 'rgba(255, 68, 0, 0.3)',
-          
-          stark: '#F7F7F8',
-          muted: '#8E8E98',
-          graphite: '#2C2C34'
+          white: '#FAFAFA',
+          muted: '#868892',
+          graphite: '#252730'
         }
       },
       fontFamily: {

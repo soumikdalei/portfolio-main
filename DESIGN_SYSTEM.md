@@ -1,84 +1,73 @@
-# THE SYSTEMS ATELIER — AN ENGINEERING IDENTITY
-## Master Design System & Architectural Blueprint (Awwwards / Godly Tier)
+# PROJECT NEXUS — A DIGITAL UNIVERSE
+## Master Design Specification & Architectural Blueprint (Awwwards / Godly Tier)
 
 ---
 
-### 1. Creative Direction & Brand Philosophy
-**Concept Name:** *THE SYSTEMS ATELIER — An Engineering Identity*  
-**Positioning:** Elite AI Systems Architect, Senior Software Engineer & Machine Intelligence Practitioner.  
-**Core Aesthetic Philosophy:** *Monolithic Editorial Craftsmanship Meets Deterministic Computing*.
+### 1. The Core Concept & Creative Philosophy
+**Concept Name:** *PROJECT NEXUS — A DIGITAL UNIVERSE*  
+**Positioning:** Elite AI Systems Architect, Senior Software Engineer & Next-Gen Digital Craftsman.  
+**Philosophy:** A personal website is not a passive CV or a template. It is an interactive digital universe communicating how I think, what I build, how I solve systemic bottlenecks, and where my engineering boundaries lie.
 
-Rejecting the ubiquitous dark-mode developer tropes — glowing blue/purple gradients, generic glassmorphism cards, floating 3D spheres, and predictable template widgets — **The Systems Atelier** draws inspiration from Swiss modernist typography, industrial engineering blueprints (Leica, Braun, Dieter Rams), and computational physics laboratories.
-
-It introduces a visceral, high-contrast visual identity featuring **alternating light and dark environments**:
-- Deep Ink Black (`#08080A`) for high-focus computational systems.
-- Warm Raw Ivory Paper (`#F4F0E8`) for humanistic editorial essays, academic lineage, and philosophy.
-- Signal Orange (`#FF4400`) as a precise, industrial focal accent.
+Project NEXUS bridges **advanced creative studio art direction**, **interactive 3D spatial engineering (Three.js/WebGL)**, and **editorial digital publishing**.
 
 ---
 
-### 2. Design Tokens & Color Palette
+### 2. Advanced Art Direction & Color System
 
-| Token Name | Hex / RGBA Value | Semantic Role |
+| Token Name | Hex / RGBA Value | Semantic Purpose |
 | :--- | :--- | :--- |
-| `atelier-ink` | `#08080A` | Deep ink black canvas for system command chambers |
-| `atelier-ink-card` | `#121216` | Grounded architectural surface |
-| `atelier-ink-elevated` | `#17171D` | Interactive inspection containers & code terminals |
-| `atelier-paper` | `#F4F0E8` | Warm raw ivory broadsheet background |
-| `atelier-paper-surface`| `#EDE8DE` | Elevated ivory card layer |
-| `atelier-paper-text` | `#121215` | High-contrast stark ink typography on ivory |
-| `atelier-paper-muted` | `#6A6862` | Secondary editorial captions on ivory |
-| `atelier-signal` | `#FF4400` | High-precision industrial Signal Orange accent |
-| `atelier-signal-glow` | `rgba(255, 68, 0, 0.35)`| Micro-glow on active topological nodes and primary CTAs |
-| `atelier-stark` | `#F7F7F8` | High-clarity off-white for ink canvas typography |
-| `atelier-muted` | `#8E8E98` | Monospace system metadata and coordinate stamps |
+| `nexus-carbon` | `#08090C` | Deep carbon black base canvas for spatial systems |
+| `nexus-surface` | `#101217` | Elevated architectural container layer |
+| `nexus-elevated`| `#171A21` | Interactive inspection boxes & terminal buffers |
+| `nexus-lime` | `#CCFF00` | Acid-Lime primary kinetic accent (high-fashion brutalist precision) |
+| `nexus-cobalt` | `#0066FF` | Restrained electric cobalt for technical vectors and status pulses |
+| `nexus-paper` | `#F5F2EB` | Warm raw ivory broadsheet surface for editorial sections |
+| `nexus-paper-text`| `#111215`| High-contrast ink typography on paper |
+| `nexus-white` | `#FAFAFA` | Stark mineral white for high-clarity headings |
+| `nexus-muted` | `#868892` | Technical metadata, coordinate readouts, and timestamps |
 
 ---
 
-### 3. Typography Direction & Architecture
+### 3. Typography Architecture
 
-Three distinct typographic voices converge in mathematical harmony:
-
-1. **Editorial Display Voice (`font-serif`):** `Instrument Serif`
-   - Expressive, italicized, monumental scale (`clamp(3.5rem, 9vw, 8rem)`).
-   - Applied to core philosophical axioms, thesis quotes, and closing declarations.
-2. **Structural Grotesque (`font-sans`):** `Plus Jakarta Sans`
-   - Bold, tight tracking (`tracking-display-tight` / `-0.04em`), authoritative architectural weight.
-   - Applied to section headlines, project titles, and domain names.
-3. **Industrial Monospace (`font-mono`):** `JetBrains Mono`
-   - Technical metadata, datum coordinates, system latency readouts, and caliper marks.
-   - Letter-spacing: `tracking-technical-wide` (`0.14em`) for uppercase labels.
+- **Editorial Display Voice (`font-serif`):** `Instrument Serif`  
+  Monolithic italicized scale (`clamp(3.5rem, 9vw, 8rem)`) for core axioms and closing declarations.
+- **Structural Grotesque (`font-sans`):** `Plus Jakarta Sans`  
+  Tight geometric tracking (`tracking-display-tight` / `-0.04em`) for headlines, domain titles, and case study titles.
+- **Industrial Monospace (`font-mono`):** `JetBrains Mono`  
+  Used across the Command Palette, CLI Terminal, datum coordinates, latency readouts, and code buffers (`tracking-technical-wide` / `0.14em`).
 
 ---
 
-### 4. Alternating Environmental Rhythm & Section Progression
-
-The visitor experiences a coherent 6-stage narrative with dynamic light/dark environmental contrast:
+### 4. Alternating Environmental Rhythm (8-Stage Progression)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│  00 // HERO: Ink Black (#08080A)                                       │
-│        Monumental Typographic Scale · Interactive Tensor Schematic     │
+│  00 // HERO: Carbon Black (#08090C)                                    │
+│        Monumental Headline · Procedural 3D Kinetic Three.js Artifact   │
 ├────────────────────────────────────────────────────────────────────────┤
-│  01 // THESIS: Warm Raw Ivory Paper (#F4F0E8)                          │
+│  01 // THESIS: Warm Raw Ivory Paper (#F5F2EB)                          │
 │        Editorial Broadsheet · Serif Axiom · 4 Operational Principles   │
 ├────────────────────────────────────────────────────────────────────────┤
-│  02 // TOPOLOGY: Deep Ink Black (#08080A)                              │
-│        Signature Interactive System Map · Node Flux Lines · Inspector  │
+│  02 // UNIVERSE: Carbon Black (#08090C)                                │
+│        8-Domain Interconnected System Graph · SVG Flux Lines · Inspector│
 ├────────────────────────────────────────────────────────────────────────┤
-│  03 // CASE STUDIES: Architectural Dark (#08080A / #121216)            │
+│  03 // CASE STUDIES: Carbon Black & Graphite                           │
 │        Bottleneck / Resolution Spreads · Terminal Benchmarks · Modals  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  04 // LEDGER: Warm Raw Ivory Paper (#F4F0E8)                          │
-│        Industrial Chronological Ledger · Experience & Academic Lineage │
+│  04 // FIELD NOTES: Carbon Black (#08090C)                             │
+│        Personal Engineering Journal · Systems Thinking & Observations  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  05 // DOSSIER: Deep Ink Black (#08080A)                               │
+│  05 // LEDGER: Warm Raw Ivory Paper (#F5F2EB)                          │
+│        Chronological Ledger · Tenure & Academic Lineage                │
+├────────────────────────────────────────────────────────────────────────┤
+│  06 // DOSSIER: Carbon Black (#08090C)                                 │
 │        Verified Cryptographic Credentials · Official PDF Download Engine│
 ├────────────────────────────────────────────────────────────────────────┤
-│  06 // TRANSMISSION: Deep Ink Black (#08080A)                          │
-│        Closing Serif Declaration · 1-Click Clipboard · Message Ingest  │
+│  07 // TRANSMISSION: Carbon Black (#08090C)                            │
+│        Direct Ingestion Protocol · 1-Click Clipboard · Encrypted Form  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  FOOTER: Minimalist Telemetry Footprint · Coordinates · Local Clock    │
+│  FOOTER: Telemetry Footprint · Coordinates · Local Clock · WebGL Status│
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -86,31 +75,33 @@ The visitor experiences a coherent 6-stage narrative with dynamic light/dark env
 
 ### 5. Signature Interactive Systems
 
-#### A. The Interactive Engineering Schematic (Hero)
-An interactive vector coordinate visualizer that tracks user pointer physics, computing real-time vector distances, triangular mesh boundaries, and concentric caliper rulers.
+#### A. Three.js Procedural Kinetic Artifact (Hero)
+An interactive 3D assembly featuring an evolving wireframe icosahedron/octahedron core enclosed within dual orthogonal orbital caliper rings and orbiting coordinate vertices. Smoothly rotates with mouse parallax raycasting and inertial damping. Includes automated fallback to SVG geometry on unsupported devices.
 
-#### B. The Interactive System Map (Topology)
-A marquee architectural graph featuring 6 interconnected domain nodes (*Applied ML*, *Generative AI & Agentic Mesh*, *Distributed Backend*, *Data Engineering & Vector Engines*, *Frontend Architecture*, *Infrastructure & Kernel Telemetry*).
-- Interactive SVG flux lines illuminate connected dependencies when a node is hovered or clicked.
-- Real-time telemetry inspector reveals latency budgets, production technology stacks, and linked flagship case studies.
+#### B. Universal Command Palette (`Ctrl/Cmd + K`)
+Accessible via `Cmd+K` keyboard shortcut or the `[ ⌘K Index ]` button in the navbar. Provides instant keyboard search, direct section jumps, quick action triggers (CLI launch, resume download, GitHub/LinkedIn).
 
-#### C. Case Study Blueprint Engine
-Replaces generic card grids with comprehensive engineering case studies featuring:
-- Systemic bottleneck definitions
-- Engineered resolution hypotheses
-- Verified benchmark telemetry
-- Modal deep-dive specifications
+#### C. Interactive CLI Terminal (`NexusTerminal.jsx`)
+A dedicated engineering terminal supporting real commands:
+- `help`: list commands
+- `about`: show core engineering narrative
+- `skills`: query active skills taxonomy
+- `projects`: list flagship case studies
+- `fieldnotes`: inspect technical observations
+- `resume`: trigger PDF download
+- `contact`: show direct channels
+- `clear`: purge terminal buffer
+
+#### D. Interactive Engineering Universe (`NexusUniverse.jsx`)
+A signature visual map connecting 8 critical technical domains (*AI & Neural Compute*, *Generative AI & Agentic Systems*, *RAG & Knowledge Retrieval*, *Backend & Distributed Systems*, *Full-Stack Systems*, *Database Engines & Vector Stores*, *Cloud Infrastructure & MLOps*, *Deterministic Guardrails*). Features animated SVG flux lines and a real-time telemetry inspector.
+
+#### E. Personal Engineering Journal ("Field Notes")
+Editorial articles sharing observations on multi-agent evaluator loops, unified vector/ACID storage, and eBPF non-invasive observability.
 
 ---
 
-### 6. Anti-Template Quality Audit
+### 6. Anti-Template Quality Verification
 
-| Evaluation Criterion | Systems Atelier Standard | Verification |
-| :--- | :--- | :--- |
-| **Originality** | Bespoke Swiss-editorial + industrial engineering hybrid | Zero generic blue/purple glows or cookie-cutter cards |
-| **Typographic Distinction** | `Instrument Serif` + `Plus Jakarta Sans` + `JetBrains Mono` | Monumental scale contrast, intentional line breaks |
-| **Color Discipline** | Ink black, raw ivory, and Signal Orange | High contrast, zero muddy rainbow gradients |
-| **Signature Interactions** | Interactive Topology Map & Tensor Schematic | Fully functional, fluid, and hardware-accelerated |
-| **Usability & Download** | Prominent PDF dossier download | Valid PDF delivered instantly with 1-click |
-| **Pacing & Drama** | Alternating light/dark environments | Distinct visual identity retained across all sections |
-| **Content Integrity** | Strict preservation of clean placeholders | Zero fabricated personal claims or employment details |
+- **Zero Generic Clichés:** No generic blue/purple neon, no floating balls, no cookie-cutter cards.
+- **Originality & Craftsmanship:** Custom 3D WebGL assembly, variable typography, dual light/dark environments.
+- **Recruiter & Accessibility Guarantee:** One-click dossier PDF download, accessible contrast (WCAG AAA), keyboard navigation (`Cmd+K`, `Esc`), and zero content fabrication.
