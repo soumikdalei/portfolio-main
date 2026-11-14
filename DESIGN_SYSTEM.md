@@ -1,91 +1,116 @@
-# OBSIDIAN — THE DIGITAL ENGINEERING IDENTITY
-## Master Design System & Architectural Blueprint
+# THE SYSTEMS ATELIER — AN ENGINEERING IDENTITY
+## Master Design System & Architectural Blueprint (Awwwards / Godly Tier)
 
 ---
 
 ### 1. Creative Direction & Brand Philosophy
-**Concept Name:** *OBSIDIAN — The Digital Engineering Identity*  
-**Positioning:** Elite AI Systems Architect, Senior Software Engineer & Machine Learning Practitioner.  
-**Core Aesthetic Philosophy:** *Monolithic Precision Meets Neural Fluidity*.  
-The interface treats digital engineering not as mere utility, but as an architectural discipline. It combines the tactile weight of obsidian stone, structural drafting grids, and restrained luminescent accents that signify neural computing and enterprise stability.
+**Concept Name:** *THE SYSTEMS ATELIER — An Engineering Identity*  
+**Positioning:** Elite AI Systems Architect, Senior Software Engineer & Machine Intelligence Practitioner.  
+**Core Aesthetic Philosophy:** *Monolithic Editorial Craftsmanship Meets Deterministic Computing*.
 
-- **No generic developer cliches:** No cartoonish illustration kits, no saturated rainbow gradients, no arbitrary skill percentage meters.
-- **Studio-grade craftsmanship:** 1px hairline borders, balanced negative space, strict mathematical typographic scaling, and purposeful physics-calibrated micro-interactions.
+Rejecting the ubiquitous dark-mode developer tropes — glowing blue/purple gradients, generic glassmorphism cards, floating 3D spheres, and predictable template widgets — **The Systems Atelier** draws inspiration from Swiss modernist typography, industrial engineering blueprints (Leica, Braun, Dieter Rams), and computational physics laboratories.
+
+It introduces a visceral, high-contrast visual identity featuring **alternating light and dark environments**:
+- Deep Ink Black (`#08080A`) for high-focus computational systems.
+- Warm Raw Ivory Paper (`#F4F0E8`) for humanistic editorial essays, academic lineage, and philosophy.
+- Signal Orange (`#FF4400`) as a precise, industrial focal accent.
 
 ---
 
 ### 2. Design Tokens & Color Palette
 
-| Token Name | Hex / RGBA Value | Semantic Purpose |
+| Token Name | Hex / RGBA Value | Semantic Role |
 | :--- | :--- | :--- |
-| `obsidian-void` | `#08090D` | Base page background canvas |
-| `obsidian-surface` | `#0F1117` | Card surfaces, container modules, navigation |
-| `obsidian-surface-elevated`| `#161922` | Hovered cards, modal layers, popovers |
-| `obsidian-border` | `rgba(255, 255, 255, 0.07)` | Fine structural grid lines and card borders |
-| `obsidian-border-active` | `rgba(59, 130, 246, 0.35)` | Interactive borders and active states |
-| `text-primary` | `#F8FAFC` | Main headings, primary typography (stark off-white) |
-| `text-secondary` | `#94A3B8` | Subheadings, descriptive copy, editorial narrative |
-| `text-muted` | `#64748B` | System labels, timestamps, metadata, pill text |
-| `accent-primary` | `#3B82F6` | Electric cobalt blue — technical precision |
-| `accent-secondary` | `#8B5CF6` | Deep violet — algorithmic depth & neural computing |
-| `accent-cyan` | `#38BDF8` | Micro-highlights, live indicators, focus points |
-| `status-emerald` | `#10B981` | Real-time availability pulse & verified badges |
+| `atelier-ink` | `#08080A` | Deep ink black canvas for system command chambers |
+| `atelier-ink-card` | `#121216` | Grounded architectural surface |
+| `atelier-ink-elevated` | `#17171D` | Interactive inspection containers & code terminals |
+| `atelier-paper` | `#F4F0E8` | Warm raw ivory broadsheet background |
+| `atelier-paper-surface`| `#EDE8DE` | Elevated ivory card layer |
+| `atelier-paper-text` | `#121215` | High-contrast stark ink typography on ivory |
+| `atelier-paper-muted` | `#6A6862` | Secondary editorial captions on ivory |
+| `atelier-signal` | `#FF4400` | High-precision industrial Signal Orange accent |
+| `atelier-signal-glow` | `rgba(255, 68, 0, 0.35)`| Micro-glow on active topological nodes and primary CTAs |
+| `atelier-stark` | `#F7F7F8` | High-clarity off-white for ink canvas typography |
+| `atelier-muted` | `#8E8E98` | Monospace system metadata and coordinate stamps |
 
 ---
 
-### 3. Typography Architecture
+### 3. Typography Direction & Architecture
 
-- **Primary Display & Headings:** `Geist Sans` / `Plus Jakarta Sans` / `Inter` (`font-sans`).
-  - Tight letter-spacing (`-0.03em` on display sizes).
-  - Editorial weight progression: `Hero (font-extrabold / 800)`, `Section Titles (font-bold / 700)`, `Subheadings (font-medium / 500)`.
-- **Body & Longform:** `Inter` with optical sizing (`font-sans`).
-  - Line-height: `1.65` for optimal readability.
-  - Line-length cap: `65-75 characters` (`max-w-2xl` to `max-w-3xl`).
-- **Technical Metadata & Code:** `JetBrains Mono` / `Geist Mono` (`font-mono`).
-  - Applied to status tags, commit hashes, stack tags, technical metrics, and timeline dates.
+Three distinct typographic voices converge in mathematical harmony:
 
----
-
-### 4. Layout & Grid Strategy
-
-- **Rhythm:** 8px base grid system with responsive padding (`px-6 md:px-12 lg:px-20`).
-- **Container Scale:** Max width `1280px` (`max-w-7xl`), centered with generous vertical cadence (`py-24 md:py-32` between sections).
-- **Asymmetric Balance:** Alternating editorial split sections to break monotonous card walls.
-- **Architectural Separation:** Fine 1px subtle divider lines (`border-white/[0.06]`) with section index numerals (`01 // ABOUT`, `02 // EXPERTISE`, `03 // EXPERIENCE`, etc.).
+1. **Editorial Display Voice (`font-serif`):** `Instrument Serif`
+   - Expressive, italicized, monumental scale (`clamp(3.5rem, 9vw, 8rem)`).
+   - Applied to core philosophical axioms, thesis quotes, and closing declarations.
+2. **Structural Grotesque (`font-sans`):** `Plus Jakarta Sans`
+   - Bold, tight tracking (`tracking-display-tight` / `-0.04em`), authoritative architectural weight.
+   - Applied to section headlines, project titles, and domain names.
+3. **Industrial Monospace (`font-mono`):** `JetBrains Mono`
+   - Technical metadata, datum coordinates, system latency readouts, and caliper marks.
+   - Letter-spacing: `tracking-technical-wide` (`0.14em`) for uppercase labels.
 
 ---
 
-### 5. Website Architecture (10 Master Sections)
+### 4. Alternating Environmental Rhythm & Section Progression
 
-1. **Navigation Matrix:** Sticky glassmorphism header (`backdrop-blur-md bg-[#08090D]/80`), active section highlighting, quick-action contact link, and mobile drawer.
-2. **Hero Section ("The Command Matrix"):** Large-scale editorial typography, live availability beacon (`Available for AI & Engineering projects`), elevator pitch, primary CTAs (`Explore Selected Work` + `Download CV`), social channels, and ambient spotlight cursor interaction.
-3. **About Section ("Engineering Philosophy"):** Balanced two-column architectural narrative pairing professional vision with key operational pillars (Distributed Systems, Applied LLMs, Resilient Architecture).
-4. **Technical Expertise ("Capabilities Taxonomy"):** Categorized matrix (AI/ML, GenAI & LLM Ops, Backend Systems, Frontend Architecture, Data & Infra) using modular badge arrays and production context.
-5. **Selected Projects ("Flagship Case Studies"):** Deep case studies featuring problem/solution framing, architecture diagrams/tech stacks, live demo links, repository links, and high-fidelity project preview frames.
-6. **Professional Experience ("Timeline of Impact"):** Chronological vertical timeline with role, company, metrics-driven achievements, and stack tags.
-7. **Education & Academics:** Structured academic record with institution, degree, relevant coursework, and honors.
-8. **Certifications & Honors:** Verified credentials grid with credential verification IDs and issuing organizations.
-9. **Interactive Résumé Portal:** One-click PDF download with real fallback mechanism, format badges, and live preview modal option.
-10. **Contact & Footer ("The Terminal Ingestion"):** High-impact closing callout, one-click email copy utility, contact form with validation, social links, system version tag, and return-to-top control.
+The visitor experiences a coherent 6-stage narrative with dynamic light/dark environmental contrast:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  00 // HERO: Ink Black (#08080A)                                       │
+│        Monumental Typographic Scale · Interactive Tensor Schematic     │
+├────────────────────────────────────────────────────────────────────────┤
+│  01 // THESIS: Warm Raw Ivory Paper (#F4F0E8)                          │
+│        Editorial Broadsheet · Serif Axiom · 4 Operational Principles   │
+├────────────────────────────────────────────────────────────────────────┤
+│  02 // TOPOLOGY: Deep Ink Black (#08080A)                              │
+│        Signature Interactive System Map · Node Flux Lines · Inspector  │
+├────────────────────────────────────────────────────────────────────────┤
+│  03 // CASE STUDIES: Architectural Dark (#08080A / #121216)            │
+│        Bottleneck / Resolution Spreads · Terminal Benchmarks · Modals  │
+├────────────────────────────────────────────────────────────────────────┤
+│  04 // LEDGER: Warm Raw Ivory Paper (#F4F0E8)                          │
+│        Industrial Chronological Ledger · Experience & Academic Lineage │
+├────────────────────────────────────────────────────────────────────────┤
+│  05 // DOSSIER: Deep Ink Black (#08080A)                               │
+│        Verified Cryptographic Credentials · Official PDF Download Engine│
+├────────────────────────────────────────────────────────────────────────┤
+│  06 // TRANSMISSION: Deep Ink Black (#08080A)                          │
+│        Closing Serif Declaration · 1-Click Clipboard · Message Ingest  │
+├────────────────────────────────────────────────────────────────────────┤
+│  FOOTER: Minimalist Telemetry Footprint · Coordinates · Local Clock    │
+└────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-### 6. Motion & Kinetic Design System
+### 5. Signature Interactive Systems
 
-- **Spring Dynamics:** `stiffness: 180, damping: 24, mass: 0.8` for natural, tactile responsiveness.
-- **Entrance Transitions:** Subtle translateY (+16px -> 0px) with opacity fade (0 -> 1) staggered at 0.08s.
-- **Hover Micro-Interactions:**
-  - Card elevation with micro-border glow (`rgba(59, 130, 246, 0.25)`).
-  - Magnetic button cursor attraction on desktop.
-  - Image preview scale (`1.02x`) with smooth cubic-bezier easing.
-- **Accessibility:** Comprehensive `prefers-reduced-motion` compliance.
+#### A. The Interactive Engineering Schematic (Hero)
+An interactive vector coordinate visualizer that tracks user pointer physics, computing real-time vector distances, triangular mesh boundaries, and concentric caliper rulers.
+
+#### B. The Interactive System Map (Topology)
+A marquee architectural graph featuring 6 interconnected domain nodes (*Applied ML*, *Generative AI & Agentic Mesh*, *Distributed Backend*, *Data Engineering & Vector Engines*, *Frontend Architecture*, *Infrastructure & Kernel Telemetry*).
+- Interactive SVG flux lines illuminate connected dependencies when a node is hovered or clicked.
+- Real-time telemetry inspector reveals latency budgets, production technology stacks, and linked flagship case studies.
+
+#### C. Case Study Blueprint Engine
+Replaces generic card grids with comprehensive engineering case studies featuring:
+- Systemic bottleneck definitions
+- Engineered resolution hypotheses
+- Verified benchmark telemetry
+- Modal deep-dive specifications
 
 ---
 
-### 7. Technical Stack
+### 6. Anti-Template Quality Audit
 
-- **Framework:** React + Vite
-- **Styling:** Tailwind CSS + Custom CSS Variables
-- **Motion:** Framer Motion (`motion/react`)
-- **Icons:** Lucide React
-- **Performance:** Sub-second First Contentful Paint, optimized asset delivery, zero layout shifts.
+| Evaluation Criterion | Systems Atelier Standard | Verification |
+| :--- | :--- | :--- |
+| **Originality** | Bespoke Swiss-editorial + industrial engineering hybrid | Zero generic blue/purple glows or cookie-cutter cards |
+| **Typographic Distinction** | `Instrument Serif` + `Plus Jakarta Sans` + `JetBrains Mono` | Monumental scale contrast, intentional line breaks |
+| **Color Discipline** | Ink black, raw ivory, and Signal Orange | High contrast, zero muddy rainbow gradients |
+| **Signature Interactions** | Interactive Topology Map & Tensor Schematic | Fully functional, fluid, and hardware-accelerated |
+| **Usability & Download** | Prominent PDF dossier download | Valid PDF delivered instantly with 1-click |
+| **Pacing & Drama** | Alternating light/dark environments | Distinct visual identity retained across all sections |
+| **Content Integrity** | Strict preservation of clean placeholders | Zero fabricated personal claims or employment details |

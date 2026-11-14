@@ -1,40 +1,45 @@
 import React from 'react';
-import AmbientBackground from './components/AmbientBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Expertise from './components/Expertise';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Education from './components/Education';
-import Certifications from './components/Certifications';
-import ResumeSection from './components/ResumeSection';
-import Contact from './components/Contact';
+import Philosophy from './components/Philosophy';
+import SystemTopology from './components/SystemTopology';
+import CaseStudies from './components/CaseStudies';
+import TimelineLedger from './components/TimelineLedger';
+import DossierPortal from './components/DossierPortal';
+import Transmission from './components/Transmission';
 import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-obsidian-void text-text-primary selection:bg-cobalt-500/30 selection:text-white">
-      {/* Dynamic Background Effects */}
-      <AmbientBackground />
-
-      {/* Global Navigation */}
+    <div className="relative min-h-screen bg-[#08080A] text-[#F7F7F8] selection:bg-[#FF4400] selection:text-white">
+      {/* Top Header Rail */}
       <Navbar />
 
-      {/* Main Content Area */}
-      <main id="main-content" className="relative z-10">
+      {/* Main Experience Stream */}
+      <main id="main-content">
+        {/* 00 // Hero Atelier Experience */}
         <Hero />
-        <About />
-        <Expertise />
-        <Experience />
-        <Projects />
-        <Education />
-        <Certifications />
-        <ResumeSection />
-        <Contact />
+
+        {/* 01 // Warm Ivory Editorial Thesis */}
+        <Philosophy />
+
+        {/* 02 // Signature Interactive System Map */}
+        <SystemTopology />
+
+        {/* 03 // Flagship Case Studies */}
+        <CaseStudies />
+
+        {/* 04 // Chronological Ledger (Experience & Academics in Warm Ivory) */}
+        <TimelineLedger />
+
+        {/* 05 // Verified Credentials & Dossier Download Engine */}
+        <DossierPortal />
+
+        {/* 06 // Transmission Chamber (Contact & Ingestion) */}
+        <Transmission />
       </main>
 
-      {/* Grounded Terminal Footer */}
+      {/* Grounded Monospace Footer */}
       <Footer />
     </div>
   );

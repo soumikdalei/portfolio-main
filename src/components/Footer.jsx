@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, Terminal, Shield, Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { ArrowUp, Terminal, Shield } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Footer() {
   const { personal } = portfolioData;
-  const [time, setTime] = useState('');
+  const [clock, setClock] = useState('');
 
   useEffect(() => {
-    const updateTime = () => {
+    const update = () => {
       const now = new Date();
-      setTime(now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      setClock(now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
+    update();
+    const interval = setInterval(update, 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -21,122 +21,83 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-obsidian-border bg-obsidian-void text-text-secondary py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-12">
+    <footer className="relative bg-[#050507] text-atelier-muted border-t border-atelier-ink-border py-16 px-6 sm:px-10 font-mono text-xs">
+      <div className="max-w-[1400px] mx-auto space-y-12">
         
-        {/* Top Footer Matrix */}
+        {/* Top Footprint */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           
-          {/* Identity & Mission */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-obsidian-surface border border-obsidian-border flex items-center justify-center">
-                <Terminal className="w-4 h-4 text-cobalt-400" />
-              </div>
-              <span className="font-mono text-sm font-bold text-white tracking-wider">
-                OBSIDIAN // SYSTEMS
+              <span className="w-2.5 h-2.5 bg-atelier-signal" />
+              <span className="font-bold text-atelier-stark tracking-technical-wide uppercase">
+                THE SYSTEMS ATELIER // 2024-2025
               </span>
             </div>
-            <p className="text-xs text-text-muted leading-relaxed max-w-sm">
-              Designed with monolithic precision, deep contrast hierarchy, and fluid micro-interactions for modern engineering professionals.
+            <p className="text-[11px] leading-relaxed max-w-sm text-atelier-muted font-sans">
+              An engineering identity combining experimental editorial design, mathematical drafting grids, and deterministic systems software.
             </p>
-            <div className="flex items-center gap-3 font-mono text-[11px] text-text-muted">
+            <div className="flex items-center gap-3 text-[11px] text-atelier-muted">
               <span>LOCAL CLOCK:</span>
-              <span className="text-cobalt-400 font-semibold">{time || '00:00:00'}</span>
+              <span className="text-atelier-signal font-semibold">{clock || '00:00:00'}</span>
               <span>·</span>
-              <span className="text-emerald-400">TELEMETRY: STABLE</span>
+              <span className="text-emerald-400">STATE: NOMINAL</span>
             </div>
           </div>
 
-          {/* Quick Navigation Links */}
-          <div className="md:col-span-4 grid grid-cols-2 gap-4 font-mono text-xs">
-            <div className="space-y-2.5">
-              <span className="text-text-primary uppercase tracking-wider block font-semibold text-[11px]">
-                Architecture
+          <div className="md:col-span-4 grid grid-cols-2 gap-4 text-xs">
+            <div className="space-y-2">
+              <span className="text-atelier-stark uppercase tracking-wider block font-semibold text-[10px]">
+                Subsystems
               </span>
-              <ul className="space-y-2 text-text-muted">
-                <li><a href="#about" className="hover:text-white transition-colors">01 // Profile</a></li>
-                <li><a href="#skills" className="hover:text-white transition-colors">02 // Expertise</a></li>
-                <li><a href="#experience" className="hover:text-white transition-colors">03 // Timeline</a></li>
-                <li><a href="#projects" className="hover:text-white transition-colors">04 // Systems</a></li>
+              <ul className="space-y-1.5 text-atelier-muted">
+                <li><a href="#thesis" className="hover:text-atelier-signal transition-colors">01 // Thesis</a></li>
+                <li><a href="#topology" className="hover:text-atelier-signal transition-colors">02 // Topology</a></li>
+                <li><a href="#works" className="hover:text-atelier-signal transition-colors">03 // Case Studies</a></li>
               </ul>
             </div>
-            <div className="space-y-2.5">
-              <span className="text-text-primary uppercase tracking-wider block font-semibold text-[11px]">
+            <div className="space-y-2">
+              <span className="text-atelier-stark uppercase tracking-wider block font-semibold text-[10px]">
                 Credentials
               </span>
-              <ul className="space-y-2 text-text-muted">
-                <li><a href="#education" className="hover:text-white transition-colors">05 // Academics</a></li>
-                <li><a href="#certifications" className="hover:text-white transition-colors">06 // Badges</a></li>
-                <li><a href="#resume" className="hover:text-white transition-colors">07 // Dossier</a></li>
-                <li><a href="#contact" className="hover:text-white transition-colors">08 // Ingestion</a></li>
+              <ul className="space-y-1.5 text-atelier-muted">
+                <li><a href="#ledger" className="hover:text-atelier-signal transition-colors">04 // Ledger</a></li>
+                <li><a href="#dossier" className="hover:text-atelier-signal transition-colors">05 // Dossier</a></li>
+                <li><a href="#contact" className="hover:text-atelier-signal transition-colors">06 // Ingestion</a></li>
               </ul>
             </div>
           </div>
 
-          {/* Back to Top & System Telemetry */}
           <div className="md:col-span-3 flex flex-col items-start md:items-end justify-between space-y-4">
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-elevated border border-obsidian-border text-xs font-mono text-text-primary transition-all group"
-              aria-label="Return to top of page"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-atelier-ink-card hover:bg-atelier-signal border border-atelier-ink-border hover:border-atelier-signal text-atelier-stark hover:text-white uppercase tracking-wider transition-all duration-200 group"
+              aria-label="Return to top"
             >
-              <span>Back to Top</span>
-              <ArrowUp className="w-4 h-4 text-cobalt-400 transition-transform group-hover:-translate-y-1" />
+              <span>Ascend to Top</span>
+              <ArrowUp className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />
             </button>
 
-            <div className="flex items-center gap-3">
-              <a
-                href={personal.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-cobalt-500/50 hover:text-white transition-colors"
-                aria-label="GitHub"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={personal.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-cobalt-500/50 hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href={personal.contact.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-cobalt-500/50 hover:text-white transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${personal.contact.email}`}
-                className="p-2 rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-cobalt-500/50 hover:text-white transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
+            <div className="text-[11px] text-atelier-muted sm:text-right">
+              <div>LAT: 37°46'N · LON: 122°25'W</div>
+              <div className="text-atelier-signal">PRECISION GRADE // AWWWARDS TIER</div>
             </div>
           </div>
 
         </div>
 
-        {/* Bottom Hairline Bar */}
-        <div className="pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-text-muted">
+        {/* Bottom Hairline */}
+        <div className="pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-atelier-muted">
           <div>
-            © {new Date().getFullYear()} {personal.name}. All rights reserved.
+            © {new Date().getFullYear()} {personal.name}. All engineering rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <span>OBSIDIAN_UI v2.4.0</span>
+            <span>ATELIER_SPEC v3.0</span>
             <span>·</span>
-            <span>REACT 18 + TAILWIND</span>
+            <span>ZERO GENERIC TEMPLATES</span>
             <span>·</span>
-            <span>WCAG AAA</span>
+            <span>DETERMINISTIC COMPUTING</span>
           </div>
         </div>
 

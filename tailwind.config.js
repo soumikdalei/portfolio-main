@@ -8,45 +8,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          void: '#08090D',
-          surface: '#0F1117',
-          elevated: '#161922',
-          subtle: '#1C202C',
-          border: 'rgba(255, 255, 255, 0.08)',
-          'border-hover': 'rgba(255, 255, 255, 0.18)',
-        },
-        cobalt: {
-          400: '#60A5FA',
-          500: '#3B82F6',
-          600: '#2563EB',
-          glow: 'rgba(59, 130, 246, 0.25)',
-        },
-        neural: {
-          400: '#A78BFA',
-          500: '#8B5CF6',
-          600: '#7C3AED',
-          glow: 'rgba(139, 92, 246, 0.25)',
-        },
-        text: {
-          primary: '#F8FAFC',
-          secondary: '#94A3B8',
-          muted: '#64748B',
+        atelier: {
+          ink: '#08080A',
+          'ink-elevated': '#121216',
+          'ink-card': '#17171D',
+          'ink-border': 'rgba(255, 255, 255, 0.08)',
+          'ink-border-hover': 'rgba(255, 255, 255, 0.18)',
+          
+          paper: '#F4F0E8',
+          'paper-surface': '#EDE8DE',
+          'paper-text': '#121215',
+          'paper-secondary': '#5A5852',
+          'paper-muted': '#8A867E',
+          'paper-border': 'rgba(18, 18, 21, 0.12)',
+          
+          signal: '#FF4400',
+          'signal-bright': '#FF5A1A',
+          'signal-glow': 'rgba(255, 68, 0, 0.3)',
+          
+          stark: '#F7F7F8',
+          muted: '#8E8E98',
+          graphite: '#2C2C34'
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
-      animation: {
-        'pulse-subtle': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'radar-sweep': 'radar 3s linear infinite',
-      },
-      keyframes: {
-        radar: {
-          '0%': { transform: 'scale(0.8)', opacity: '0.8' },
-          '100%': { transform: 'scale(2.2)', opacity: '0' },
-        }
+      letterSpacing: {
+        'display-tight': '-0.04em',
+        'technical-wide': '0.14em',
       }
     },
   },
