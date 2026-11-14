@@ -32,6 +32,9 @@ export default function NexusTransmission() {
       {/* Background Spatial Grid */}
       <div className="absolute inset-0 bg-schematic-grid pointer-events-none opacity-20" />
 
+      {/* Atmospheric Ambient Bloom */}
+      <div className="absolute top-1/2 right-1/4 w-[450px] h-[450px] bg-nexus-lime/[0.035] rounded-full blur-[160px] pointer-events-none" />
+
       <div className="max-w-[1440px] mx-auto relative z-10 space-y-20">
         
         {/* Section Header */}
@@ -65,19 +68,19 @@ export default function NexusTransmission() {
           <div className="lg:col-span-5 space-y-8 font-mono">
             
             {/* Copy Address Box */}
-            <div className="p-8 bg-nexus-surface border border-nexus-border rounded-xl space-y-4 shadow-xl">
+            <div className="p-8 bg-nexus-surface border border-nexus-border rounded-2xl space-y-4 shadow-xl">
               <span className="text-[10px] uppercase text-nexus-muted tracking-wider block">
                 Direct Ingestion Channel:
               </span>
               
-              <div className="flex items-center justify-between p-4 bg-black border border-nexus-border rounded-lg">
+              <div className="flex items-center justify-between p-4 bg-nexus-ink border border-nexus-border rounded-xl">
                 <span className="text-xs sm:text-sm text-nexus-white font-bold truncate">
                   {personal.contact.email}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="p-2 bg-nexus-elevated hover:bg-nexus-lime text-nexus-lime hover:text-black transition-colors rounded"
+                  className="p-2 bg-nexus-elevated hover:bg-nexus-lime text-nexus-lime hover:text-nexus-ink transition-colors duration-200 rounded-lg"
                   aria-label="Copy email"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -103,7 +106,7 @@ export default function NexusTransmission() {
                   href={personal.contact.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-nexus-surface border border-nexus-border hover:border-nexus-lime rounded-lg flex items-center justify-between transition-colors group"
+                  className="p-4 bg-nexus-surface border border-nexus-border hover:border-nexus-lime rounded-xl flex items-center justify-between transition-colors duration-200 group"
                 >
                   <span className="flex items-center gap-3">
                     <Github className="w-4 h-4 text-nexus-lime" />
@@ -116,7 +119,7 @@ export default function NexusTransmission() {
                   href={personal.contact.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-nexus-surface border border-nexus-border hover:border-nexus-lime rounded-lg flex items-center justify-between transition-colors group"
+                  className="p-4 bg-nexus-surface border border-nexus-border hover:border-nexus-lime rounded-xl flex items-center justify-between transition-colors duration-200 group"
                 >
                   <span className="flex items-center gap-3">
                     <Linkedin className="w-4 h-4 text-nexus-lime" />
@@ -129,7 +132,7 @@ export default function NexusTransmission() {
                   href={personal.contact.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-nexus-surface border border-nexus-border hover:border-nexus-lime rounded-lg flex items-center justify-between transition-colors group"
+                  className="p-4 bg-nexus-surface border border-nexus-border hover:border-nexus-lime rounded-xl flex items-center justify-between transition-colors duration-200 group"
                 >
                   <span className="flex items-center gap-3">
                     <Twitter className="w-4 h-4 text-nexus-lime" />
@@ -143,7 +146,7 @@ export default function NexusTransmission() {
           </div>
 
           {/* Right: Dispatch Transmission Form */}
-          <div className="lg:col-span-7 bg-nexus-surface border border-nexus-border rounded-xl p-8 sm:p-12 font-mono shadow-2xl">
+          <div className="lg:col-span-7 bg-nexus-surface border border-nexus-border rounded-2xl p-8 sm:p-12 font-mono shadow-2xl">
             
             <div className="flex items-center justify-between pb-6 border-b border-nexus-border text-xs text-nexus-muted mb-6">
               <span>TRANSMISSION_PROTOCOL // DISPATCH</span>
@@ -152,7 +155,7 @@ export default function NexusTransmission() {
 
             {submitted ? (
               <div className="py-16 text-center space-y-4">
-                <div className="w-12 h-12 rounded bg-nexus-lime/10 border border-nexus-lime text-nexus-lime flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-xl bg-nexus-lime/10 border border-nexus-lime text-nexus-lime flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold font-sans text-nexus-white uppercase">
@@ -164,7 +167,7 @@ export default function NexusTransmission() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-4 px-4 py-2 bg-nexus-elevated border border-nexus-border text-xs text-nexus-lime hover:text-white transition-colors rounded"
+                  className="mt-4 px-4 py-2 bg-nexus-elevated border border-nexus-border text-xs text-nexus-lime hover:text-white transition-colors rounded-lg"
                 >
                   [ Transmit another dispatch ]
                 </button>
@@ -182,7 +185,7 @@ export default function NexusTransmission() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="E.g., Margaret Hamilton"
-                    className="w-full px-4 py-3 bg-black border border-nexus-border focus:border-nexus-lime text-nexus-white placeholder-nexus-muted focus:outline-none transition-colors rounded"
+                    className="w-full px-4 py-3 bg-nexus-ink border border-nexus-border focus:border-nexus-lime text-nexus-white placeholder-nexus-muted focus:outline-none transition-colors duration-200 rounded-xl"
                   />
                 </div>
 
@@ -197,7 +200,7 @@ export default function NexusTransmission() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="margaret@mit.edu"
-                    className="w-full px-4 py-3 bg-black border border-nexus-border focus:border-nexus-lime text-nexus-white placeholder-nexus-muted focus:outline-none transition-colors rounded"
+                    className="w-full px-4 py-3 bg-nexus-ink border border-nexus-border focus:border-nexus-lime text-nexus-white placeholder-nexus-muted focus:outline-none transition-colors duration-200 rounded-xl"
                   />
                 </div>
 
@@ -212,14 +215,14 @@ export default function NexusTransmission() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Detail engineering scope, technical architecture parameters, or leadership inquiry..."
-                    className="w-full px-4 py-3 bg-black border border-nexus-border focus:border-nexus-lime text-nexus-white placeholder-nexus-muted focus:outline-none transition-colors resize-none rounded"
+                    className="w-full px-4 py-3 bg-nexus-ink border border-nexus-border focus:border-nexus-lime text-nexus-white placeholder-nexus-muted focus:outline-none transition-colors duration-200 resize-none rounded-xl"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-4 bg-nexus-lime hover:bg-white text-black font-bold text-xs uppercase tracking-technical-wide transition-all shadow-[0_0_20px_rgba(204,255,0,0.3)] disabled:opacity-50 rounded"
+                  className="w-full py-4 bg-nexus-lime hover:bg-white text-nexus-ink font-bold text-xs uppercase tracking-technical-wide transition-all duration-200 shadow-[0_0_20px_rgba(197,243,106,0.3)] disabled:opacity-50 rounded-xl"
                 >
                   <span>{submitting ? 'DISPATCHING...' : 'DISPATCH TRANSMISSION RECORD'}</span>
                 </button>

@@ -6,9 +6,9 @@ export default function NexusLedger() {
   const { experience, education } = portfolioData;
 
   return (
-    <section id="ledger" className="relative py-32 px-6 sm:px-10 bg-nexus-paper text-nexus-paper-text border-t border-nexus-paper-border overflow-hidden">
+    <section id="ledger" className="relative py-32 px-6 sm:px-10 atmospheric-paper text-nexus-paper-text border-t border-nexus-paper-border overflow-hidden">
       
-      {/* Light Grid */}
+      {/* Light Spatial Grid */}
       <div className="absolute inset-0 bg-schematic-grid-light pointer-events-none opacity-40" />
 
       <div className="max-w-[1440px] mx-auto relative z-10 space-y-20">
@@ -47,7 +47,7 @@ export default function NexusLedger() {
             {experience.map((item, idx) => (
               <div
                 key={item.id}
-                className="p-8 sm:p-10 bg-white border border-nexus-paper-border hover:border-nexus-paper-text transition-all duration-200 rounded-xl space-y-6 shadow-sm"
+                className="p-8 sm:p-10 bg-white border border-nexus-paper-border hover:border-nexus-paper-text transition-all duration-200 rounded-2xl space-y-6 shadow-sm hover:shadow-md"
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-nexus-paper-border">
                   <div>
@@ -80,7 +80,7 @@ export default function NexusLedger() {
                   <ul className="space-y-2 font-sans text-xs sm:text-sm text-nexus-paper-secondary">
                     {item.contributions.map((c, cIdx) => (
                       <li key={cIdx} className="flex items-start gap-2.5">
-                        <span className="text-black font-bold font-mono">→</span>
+                        <span className="text-nexus-paper-text font-bold font-mono">→</span>
                         <span>{c}</span>
                       </li>
                     ))}
@@ -93,7 +93,7 @@ export default function NexusLedger() {
                   {item.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-0.5 bg-nexus-paper-surface border border-nexus-paper-border text-nexus-paper-text text-[11px] rounded"
+                      className="px-2.5 py-1 bg-nexus-paper-surface border border-nexus-paper-border text-nexus-paper-text text-[11px] rounded"
                     >
                       {tech}
                     </span>
@@ -114,7 +114,7 @@ export default function NexusLedger() {
             {education.map((item) => (
               <div
                 key={item.id}
-                className="p-8 sm:p-10 bg-white border border-nexus-paper-border rounded-xl space-y-4 shadow-sm"
+                className="p-8 sm:p-10 bg-white border border-nexus-paper-border rounded-2xl space-y-4 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-nexus-paper-border">
                   <div>

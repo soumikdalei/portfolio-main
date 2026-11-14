@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal as TerminalIcon, X, Maximize2, Minimize2 } from 'lucide-react';
+import { Terminal as TerminalIcon, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { modalScaleVariant } from '../utils/motion';
 
 export default function NexusTerminal({ isOpen, onClose }) {
   const [history, setHistory] = useState([
-    { type: 'system', text: 'NEXUS ARCHITECTURE OS // KERNEL v4.12' },
+    { type: 'system', text: 'NEXUS ARCHITECTURE OS // KERNEL v5.2 (STABLE)' },
     { type: 'system', text: 'Type "help" to display available diagnostic commands.' }
   ]);
   const [inputVal, setInputVal] = useState('');
@@ -135,18 +136,19 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/85 backdrop-blur-sm"
           />
 
           {/* Window */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            className="relative w-full max-w-3xl bg-black border border-nexus-border rounded-xl shadow-2xl overflow-hidden font-mono text-xs z-10 flex flex-col h-[520px]"
+            variants={modalScaleVariant}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="relative w-full max-w-3xl bg-nexus-ink border border-nexus-border rounded-2xl shadow-2xl overflow-hidden font-mono text-xs z-10 flex flex-col h-[520px]"
           >
             {/* Window Title Bar */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-nexus-surface border-b border-nexus-border select-none">
+            <div className="flex items-center justify-between px-4 py-3 bg-nexus-surface border-b border-nexus-border select-none">
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-1.5">
                   <span className="w-3 h-3 rounded-full bg-rose-500/80 cursor-pointer" onClick={onClose} />
@@ -159,7 +161,7 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
               </div>
 
               <div className="flex items-center gap-2 text-nexus-muted">
-                <span className="text-[10px] text-nexus-lime">TTY_01 ACTIVE</span>
+                <span className="text-[10px] text-nexus-lime font-bold">TTY_01 ACTIVE</span>
                 <button type="button" onClick={onClose} className="hover:text-white p-1">
                   <X className="w-4 h-4" />
                 </button>
@@ -167,7 +169,7 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
             </div>
 
             {/* Terminal Buffer */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-2 select-text bg-[#07080A]">
+            <div className="flex-1 p-4 overflow-y-auto space-y-2 select-text bg-[#0D0F0E]">
               {history.map((line, idx) => (
                 <div
                   key={idx}
@@ -178,7 +180,7 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
                       ? 'text-nexus-white font-semibold'
                       : line.type === 'error'
                       ? 'text-rose-400'
-                      : 'text-nexus-lime'
+                      : 'text-nexus-lime font-medium'
                   }`}
                 >
                   {line.text}

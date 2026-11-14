@@ -9,28 +9,33 @@ export default {
     extend: {
       colors: {
         nexus: {
-          carbon: '#07080B',
-          surface: '#0F1116',
-          elevated: '#161922',
-          border: 'rgba(255, 255, 255, 0.08)',
-          'border-hover': 'rgba(204, 255, 0, 0.4)',
+          // Foundational Master Palette
+          ink: '#101211',
+          carbon: '#101211',
+          white: '#F0EEE7',
+          lime: '#C5F36A',
+          graphite: '#333735',
+          cobalt: '#5678FF',
+          warm: '#B8B4AA',
           
-          lime: '#CCFF00',
-          'lime-glow': 'rgba(204, 255, 0, 0.35)',
-          
-          cobalt: '#0066FF',
-          'cobalt-glow': 'rgba(0, 102, 255, 0.35)',
-          
-          paper: '#F5F2EB',
-          'paper-surface': '#ECE7DD',
-          'paper-text': '#111215',
-          'paper-secondary': '#54524C',
+          // Surface Elevations (Dark Environments)
+          surface: '#181B1A',
+          elevated: '#222624',
+          border: 'rgba(240, 238, 231, 0.08)',
+          'border-hover': 'rgba(197, 243, 106, 0.35)',
+          muted: '#8E8B82',
+
+          // Glow Illuminations
+          'lime-glow': 'rgba(197, 243, 106, 0.25)',
+          'cobalt-glow': 'rgba(86, 120, 255, 0.25)',
+
+          // Warm Editorial Environments (Light Broadsheets)
+          paper: '#EAE6DF',
+          'paper-surface': '#E0DBD2',
+          'paper-text': '#101211',
+          'paper-secondary': '#55544E',
           'paper-muted': '#828078',
-          'paper-border': 'rgba(17, 18, 21, 0.12)',
-          
-          white: '#FAFAFA',
-          muted: '#848690',
-          graphite: '#222530'
+          'paper-border': 'rgba(16, 18, 17, 0.12)',
         }
       },
       fontFamily: {
@@ -45,7 +50,7 @@ export default {
       },
       transitionTimingFunction: {
         'cinematic': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'spring-damped': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'smooth-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
       }
     },
   },

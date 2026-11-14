@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Terminal, ArrowRight, FileText, Github, Linkedin, ExternalLink, X, Compass, BookOpen, Layers } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { modalScaleVariant } from '../utils/motion';
 
 export default function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
   const [query, setQuery] = useState('');
@@ -9,7 +10,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
   const inputRef = useRef(null);
 
   const actions = [
-    { id: 'sec-hero', category: 'Navigation', title: '00 // Ascend to Hero Atelier', icon: Compass, href: '#' },
+    { id: 'sec-hero', category: 'Navigation', title: '00 // Ascend to Hero Opening', icon: Compass, href: '#' },
     { id: 'sec-thesis', category: 'Navigation', title: '01 // Editorial Thesis & Philosophy', icon: BookOpen, href: '#thesis' },
     { id: 'sec-universe', category: 'Navigation', title: '02 // Interactive Engineering Universe', icon: Layers, href: '#universe' },
     { id: 'sec-works', category: 'Navigation', title: '03 // Selected Case Studies', icon: Layers, href: '#works' },
@@ -80,16 +81,16 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
           />
 
           {/* Palette Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="relative w-full max-w-2xl bg-nexus-surface border border-nexus-border rounded-xl shadow-2xl overflow-hidden font-mono text-xs z-10"
+            variants={modalScaleVariant}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="relative w-full max-w-2xl bg-nexus-surface border border-nexus-border rounded-2xl shadow-2xl overflow-hidden font-mono text-xs z-10"
           >
             {/* Input Bar */}
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-nexus-border bg-nexus-elevated">
@@ -131,17 +132,17 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
                       key={item.id}
                       onClick={() => executeAction(item)}
                       onMouseEnter={() => setSelectedIndex(index)}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors ${
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors duration-150 ${
                         isSelected
-                          ? 'bg-nexus-lime text-black font-semibold'
+                          ? 'bg-nexus-lime text-nexus-ink font-semibold'
                           : 'text-nexus-white hover:bg-nexus-elevated'
                       }`}
                     >
                       <div className="flex items-center gap-3 truncate">
-                        <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-black' : 'text-nexus-lime'}`} />
+                        <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-nexus-ink' : 'text-nexus-lime'}`} />
                         <span className="truncate">{item.title}</span>
                       </div>
-                      <span className={`text-[10px] uppercase tracking-wider shrink-0 ml-2 ${isSelected ? 'text-black/70' : 'text-nexus-muted'}`}>
+                      <span className={`text-[10px] uppercase tracking-wider shrink-0 ml-2 ${isSelected ? 'text-nexus-ink/75 font-bold' : 'text-nexus-muted'}`}>
                         {item.category}
                       </span>
                     </div>
@@ -151,13 +152,13 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-2 bg-nexus-carbon border-t border-nexus-border text-[10px] text-nexus-muted flex items-center justify-between">
+            <div className="px-4 py-2 bg-nexus-ink border-t border-nexus-border text-[10px] text-nexus-muted flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Select</span>
                 <span>Esc Close</span>
               </div>
-              <span className="text-nexus-lime">PROJECT NEXUS // COMMAND MESH</span>
+              <span className="text-nexus-lime font-bold">PROJECT NEXUS // COMMAND MESH</span>
             </div>
           </motion.div>
         </div>

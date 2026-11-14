@@ -18,6 +18,9 @@ export default function NexusDossier() {
       {/* Schematic Grid */}
       <div className="absolute inset-0 bg-schematic-grid pointer-events-none opacity-20" />
 
+      {/* Atmospheric Ambient Bloom */}
+      <div className="absolute top-1/3 left-10 w-[450px] h-[450px] bg-nexus-lime/[0.035] rounded-full blur-[150px] pointer-events-none" />
+
       <div className="max-w-[1440px] mx-auto relative z-10 space-y-20">
         
         {/* Section Header */}
@@ -47,7 +50,7 @@ export default function NexusDossier() {
         {/* Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
-          {/* Left: Certifications */}
+          {/* Left: Certifications Grid */}
           <div className="lg:col-span-7 space-y-4">
             <span className="font-mono text-xs uppercase text-nexus-muted tracking-wider block mb-2">
               // ACCREDITED CERTIFICATIONS & HONORS:
@@ -57,14 +60,14 @@ export default function NexusDossier() {
               {certifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="group p-6 bg-nexus-surface border border-nexus-border hover:border-nexus-lime transition-all duration-200 rounded-xl flex flex-col justify-between shadow-xl"
+                  className="group p-6 bg-nexus-surface border border-nexus-border hover:border-nexus-lime transition-all duration-200 rounded-2xl flex flex-col justify-between shadow-xl"
                 >
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <div>
-                      <span className="px-2 py-0.5 bg-nexus-lime/10 border border-nexus-lime/30 text-nexus-lime text-[10px] font-mono font-bold uppercase rounded">
+                      <span className="px-2.5 py-0.5 bg-nexus-lime/10 border border-nexus-lime/30 text-nexus-lime text-[10px] font-mono font-bold uppercase rounded">
                         {cert.badge}
                       </span>
-                      <h4 className="text-lg font-bold font-sans text-nexus-white mt-2 group-hover:text-nexus-lime transition-colors">
+                      <h4 className="text-lg font-bold font-sans text-nexus-white mt-2 group-hover:text-nexus-lime transition-colors duration-200">
                         {cert.name}
                       </h4>
                       <div className="font-mono text-xs text-nexus-muted mt-0.5">
@@ -72,7 +75,7 @@ export default function NexusDossier() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-nexus-elevated border border-nexus-border text-nexus-lime">
+                    <div className="p-3 rounded-xl bg-nexus-elevated border border-nexus-border text-nexus-lime">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                   </div>
@@ -95,7 +98,7 @@ export default function NexusDossier() {
           </div>
 
           {/* Right: Download Engine Card */}
-          <div className="lg:col-span-5 bg-nexus-surface border border-nexus-border p-8 sm:p-10 flex flex-col justify-between font-mono space-y-8 rounded-xl shadow-2xl relative overflow-hidden">
+          <div className="lg:col-span-5 bg-nexus-surface border border-nexus-border p-8 sm:p-10 flex flex-col justify-between font-mono space-y-8 rounded-2xl shadow-2xl relative overflow-hidden">
             
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-4 border-b border-nexus-border text-xs">
@@ -103,7 +106,7 @@ export default function NexusDossier() {
                 <span className="text-nexus-lime font-bold">PDF · VALID</span>
               </div>
 
-              <div className="w-16 h-16 rounded-xl bg-black border border-nexus-border flex items-center justify-center text-nexus-lime shadow-lg">
+              <div className="w-16 h-16 rounded-xl bg-nexus-ink border border-nexus-border flex items-center justify-center text-nexus-lime shadow-lg">
                 <FileText className="w-8 h-8" />
               </div>
 
@@ -117,18 +120,18 @@ export default function NexusDossier() {
               </div>
 
               {/* Specs */}
-              <div className="p-4 bg-nexus-elevated border border-nexus-border space-y-2 text-xs rounded-lg">
+              <div className="p-4 bg-nexus-elevated border border-nexus-border space-y-2 text-xs rounded-xl">
                 <div className="flex items-center justify-between text-nexus-muted">
                   <span>File Format:</span>
-                  <span className="text-nexus-white">Standard PDF 1.4</span>
+                  <span className="text-nexus-white font-medium">Standard PDF 1.4</span>
                 </div>
                 <div className="flex items-center justify-between text-nexus-muted">
                   <span>File Weight:</span>
-                  <span className="text-nexus-white">{personal.resume.fileSize}</span>
+                  <span className="text-nexus-white font-medium">{personal.resume.fileSize}</span>
                 </div>
                 <div className="flex items-center justify-between text-nexus-muted">
                   <span>Status:</span>
-                  <span className="text-nexus-lime">Verified Authentic</span>
+                  <span className="text-nexus-lime font-bold">Verified Authentic</span>
                 </div>
               </div>
             </div>
@@ -139,7 +142,7 @@ export default function NexusDossier() {
                 href={personal.resume.url}
                 download={personal.resume.fileName}
                 onClick={handleDownload}
-                className="w-full flex items-center justify-center gap-3 py-4 bg-nexus-lime hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_25px_rgba(204,255,0,0.35)] rounded"
+                className="w-full flex items-center justify-center gap-3 py-4 bg-nexus-lime hover:bg-white text-nexus-ink font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_25px_rgba(197,243,106,0.3)] rounded-xl"
               >
                 <Download className="w-4 h-4" />
                 <span>{downloading ? 'Delivering File...' : 'Download Official Dossier'}</span>
@@ -149,7 +152,7 @@ export default function NexusDossier() {
                 href={personal.resume.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-1.5 py-2.5 text-xs text-nexus-muted hover:text-white uppercase tracking-wider transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 py-2.5 text-xs text-nexus-muted hover:text-white uppercase tracking-wider transition-colors duration-200"
               >
                 <span>Inspect in browser tab</span>
                 <ExternalLink className="w-3 h-3" />

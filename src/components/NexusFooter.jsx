@@ -21,7 +21,7 @@ export default function NexusFooter({ onOpenTerminal }) {
   };
 
   return (
-    <footer className="relative bg-[#050608] text-nexus-muted border-t border-nexus-border py-16 px-6 sm:px-10 font-mono text-xs">
+    <footer className="relative bg-[#0A0C0B] text-nexus-muted border-t border-nexus-border py-16 px-6 sm:px-10 font-mono text-xs">
       <div className="max-w-[1440px] mx-auto space-y-12">
         
         {/* Top Footprint */}
@@ -51,10 +51,10 @@ export default function NexusFooter({ onOpenTerminal }) {
                 Subsystems
               </span>
               <ul className="space-y-1.5 text-nexus-muted">
-                <li><a href="#thesis" className="hover:text-nexus-lime transition-colors">01 // Thesis</a></li>
-                <li><a href="#universe" className="hover:text-nexus-lime transition-colors">02 // Universe</a></li>
-                <li><a href="#works" className="hover:text-nexus-lime transition-colors">03 // Case Studies</a></li>
-                <li><a href="#notes" className="hover:text-nexus-lime transition-colors">04 // Field Notes</a></li>
+                <li><a href="#thesis" className="hover:text-nexus-lime transition-colors duration-200">01 // Thesis</a></li>
+                <li><a href="#universe" className="hover:text-nexus-lime transition-colors duration-200">02 // Universe</a></li>
+                <li><a href="#works" className="hover:text-nexus-lime transition-colors duration-200">03 // Case Studies</a></li>
+                <li><a href="#notes" className="hover:text-nexus-lime transition-colors duration-200">04 // Field Notes</a></li>
               </ul>
             </div>
             <div className="space-y-2">
@@ -62,11 +62,11 @@ export default function NexusFooter({ onOpenTerminal }) {
                 Credentials
               </span>
               <ul className="space-y-1.5 text-nexus-muted">
-                <li><a href="#ledger" className="hover:text-nexus-lime transition-colors">05 // Ledger</a></li>
-                <li><a href="#dossier" className="hover:text-nexus-lime transition-colors">06 // Dossier</a></li>
-                <li><a href="#contact" className="hover:text-nexus-lime transition-colors">07 // Ingestion</a></li>
+                <li><a href="#ledger" className="hover:text-nexus-lime transition-colors duration-200">05 // Ledger</a></li>
+                <li><a href="#dossier" className="hover:text-nexus-lime transition-colors duration-200">06 // Dossier</a></li>
+                <li><a href="#contact" className="hover:text-nexus-lime transition-colors duration-200">07 // Ingestion</a></li>
                 <li>
-                  <button type="button" onClick={onOpenTerminal} className="hover:text-nexus-lime transition-colors">
+                  <button type="button" onClick={onOpenTerminal} className="hover:text-nexus-lime transition-colors duration-200">
                     &gt;_ CLI Session
                   </button>
                 </li>
@@ -78,16 +78,16 @@ export default function NexusFooter({ onOpenTerminal }) {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-nexus-surface hover:bg-nexus-lime border border-nexus-border hover:border-nexus-lime text-nexus-white hover:text-black uppercase tracking-wider transition-all duration-200 rounded group font-bold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-nexus-surface hover:bg-nexus-lime border border-nexus-border hover:border-nexus-lime text-nexus-white hover:text-nexus-ink uppercase tracking-wider transition-all duration-200 rounded-xl group font-bold shadow-md"
               aria-label="Return to top"
             >
               <span>Ascend to Top</span>
-              <ArrowUp className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />
+              <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
             </button>
 
             <div className="text-[11px] text-nexus-muted sm:text-right">
               <div>LAT 37°46'N · LON 122°25'W</div>
-              <div className="text-nexus-lime">STATUS: 60FPS THREE.JS WEBGL</div>
+              <div className="text-nexus-lime font-semibold">STATUS: 60FPS THREE.JS WEBGL</div>
             </div>
           </div>
 
@@ -99,7 +99,7 @@ export default function NexusFooter({ onOpenTerminal }) {
             © {new Date().getFullYear()} {personal.name}. All engineering rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <span>NEXUS_CORE v5.0</span>
+            <span>NEXUS_CORE v5.2</span>
             <span>·</span>
             <span>DETERMINISTIC ARCHITECTURE</span>
             <span>·</span>

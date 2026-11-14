@@ -1,70 +1,70 @@
 # PROJECT NEXUS — A DIGITAL UNIVERSE
-## Master Design Specification & Architectural Blueprint (Awwwards / Godly Tier)
+## Master Visual Identity, Colour Grading & Motion Design System
 
 ---
 
-### 1. The Core Concept & Creative Philosophy
-**Concept Name:** *PROJECT NEXUS — A DIGITAL UNIVERSE*  
-**Positioning:** Elite AI Systems Architect, Senior Software Engineer & Next-Gen Digital Craftsman.  
-**Philosophy:** A personal website is not a passive CV or a template. It is an interactive digital universe communicating how I think, what I build, how I solve systemic bottlenecks, and where my engineering boundaries lie.
+### 1. Unified Colour Grading & Foundational Tokens
 
-Project NEXUS bridges **advanced creative studio art direction**, **interactive 3D spatial engineering (Three.js/WebGL)**, and **editorial digital publishing**.
+The visual foundation uses a calibrated cinematic palette designed for deep shadow separation, natural warmth, and restrained illumination:
 
----
-
-### 2. Advanced Art Direction & Color System
-
-| Token Name | Hex / RGBA Value | Semantic Purpose |
+| Token Name | Hex / RGBA Value | Semantic Role |
 | :--- | :--- | :--- |
-| `nexus-carbon` | `#08090C` | Deep carbon black base canvas for spatial systems |
-| `nexus-surface` | `#101217` | Elevated architectural container layer |
-| `nexus-elevated`| `#171A21` | Interactive inspection boxes & terminal buffers |
-| `nexus-lime` | `#CCFF00` | Acid-Lime primary kinetic accent (high-fashion brutalist precision) |
-| `nexus-cobalt` | `#0066FF` | Restrained electric cobalt for technical vectors and status pulses |
-| `nexus-paper` | `#F5F2EB` | Warm raw ivory broadsheet surface for editorial sections |
-| `nexus-paper-text`| `#111215`| High-contrast ink typography on paper |
-| `nexus-white` | `#FAFAFA` | Stark mineral white for high-clarity headings |
-| `nexus-muted` | `#868892` | Technical metadata, coordinate readouts, and timestamps |
+| `nexus-ink` | `#101211` | Primary Ink Black canvas — organic deep carbon with warm undertones |
+| `nexus-white` | `#F0EEE7` | Mineral White — stark, readable typography without optical glare |
+| `nexus-lime` | `#C5F36A` | Acid Lime — high-fashion brutalist accent for focal highlights & active nodes |
+| `nexus-graphite` | `#333735` | Graphite — architectural borders, midtone surfaces, and framing elements |
+| `nexus-cobalt` | `#5678FF` | Electric Cobalt — restrained technical vector traces & network links |
+| `nexus-warm` | `#B8B4AA` | Warm Grey — editorial metadata, timestamps, and secondary captions |
+| `nexus-surface` | `#181B1A` | Elevated container surface in dark environments |
+| `nexus-elevated` | `#222624` | Inspection layers, popovers, and terminal buffers |
+| `nexus-paper` | `#EAE6DF` | Warm Raw Ivory Paper for editorial sections |
+| `nexus-paper-surface`| `#E0DBD2`| Elevated ivory card layer |
+| `nexus-paper-text` | `#101211` | High-contrast ink typography on paper broadsheets |
 
 ---
 
-### 3. Typography Architecture
+### 2. Centralized Motion Design System
 
-- **Editorial Display Voice (`font-serif`):** `Instrument Serif`  
-  Monolithic italicized scale (`clamp(3.5rem, 9vw, 8rem)`) for core axioms and closing declarations.
-- **Structural Grotesque (`font-sans`):** `Plus Jakarta Sans`  
-  Tight geometric tracking (`tracking-display-tight` / `-0.04em`) for headlines, domain titles, and case study titles.
-- **Industrial Monospace (`font-mono`):** `JetBrains Mono`  
-  Used across the Command Palette, CLI Terminal, datum coordinates, latency readouts, and code buffers (`tracking-technical-wide` / `0.14em`).
+All motion is governed by `src/utils/motion.js` using consistent durations, easing curves, and spring configs:
+
+- **Duration Tokens:**
+  - `fast`: `0.2s` (instant UI feedback, hover, micro-toggles)
+  - `standard`: `0.55s` (section cards, dialog scale-in)
+  - `cinematic`: `0.85s` (masked typography line reveals, hero entrance)
+  - `long`: `1.1s` (Three.js camera transitions, subtle spatial drift)
+- **Cinematic Easing Curve:** `cubic-bezier(0.16, 1, 0.3, 1)` — physically believable deceleration without cartoonish bounce.
+- **Spring Configurations:**
+  - `subtle`: `{ stiffness: 120, damping: 20, mass: 0.8 }`
+  - `interactive`: `{ stiffness: 240, damping: 24, mass: 0.5 }`
 
 ---
 
-### 4. Alternating Environmental Rhythm (8-Stage Progression)
+### 3. Alternating Environmental Rhythm & Section Progression
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│  00 // HERO: Carbon Black (#08090C)                                    │
-│        Monumental Headline · Procedural 3D Kinetic Three.js Artifact   │
+│  00 // HERO: Ink Black (#101211)                                       │
+│        Monumental Headline · Procedural Three.js 3D Kinetic Artifact   │
 ├────────────────────────────────────────────────────────────────────────┤
-│  01 // THESIS: Warm Raw Ivory Paper (#F5F2EB)                          │
+│  01 // THESIS: Warm Raw Ivory Paper (#EAE6DF)                          │
 │        Editorial Broadsheet · Serif Axiom · 4 Operational Principles   │
 ├────────────────────────────────────────────────────────────────────────┤
-│  02 // UNIVERSE: Carbon Black (#08090C)                                │
-│        8-Domain Interconnected System Graph · SVG Flux Lines · Inspector│
+│  02 // UNIVERSE: Ink Black (#101211)                                   │
+│        8-Domain Interconnected Topology Graph · Animated Flux Lines    │
 ├────────────────────────────────────────────────────────────────────────┤
-│  03 // CASE STUDIES: Carbon Black & Graphite                           │
+│  03 // CASE STUDIES: Ink Black & Graphite                              │
 │        Bottleneck / Resolution Spreads · Terminal Benchmarks · Modals  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  04 // FIELD NOTES: Carbon Black (#08090C)                             │
+│  04 // FIELD NOTES: Ink Black (#101211)                                │
 │        Personal Engineering Journal · Systems Thinking & Observations  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  05 // LEDGER: Warm Raw Ivory Paper (#F5F2EB)                          │
+│  05 // LEDGER: Warm Raw Ivory Paper (#EAE6DF)                          │
 │        Chronological Ledger · Tenure & Academic Lineage                │
 ├────────────────────────────────────────────────────────────────────────┤
-│  06 // DOSSIER: Carbon Black (#08090C)                                 │
+│  06 // DOSSIER: Ink Black (#101211)                                    │
 │        Verified Cryptographic Credentials · Official PDF Download Engine│
 ├────────────────────────────────────────────────────────────────────────┤
-│  07 // TRANSMISSION: Carbon Black (#08090C)                            │
+│  07 // TRANSMISSION: Ink Black (#101211)                               │
 │        Direct Ingestion Protocol · 1-Click Clipboard · Encrypted Form  │
 ├────────────────────────────────────────────────────────────────────────┤
 │  FOOTER: Telemetry Footprint · Coordinates · Local Clock · WebGL Status│
@@ -73,35 +73,16 @@ Project NEXUS bridges **advanced creative studio art direction**, **interactive 
 
 ---
 
-### 5. Signature Interactive Systems
+### 4. Verified Signature Interactions
 
-#### A. Three.js Procedural Kinetic Artifact (Hero)
-An interactive 3D assembly featuring an evolving wireframe icosahedron/octahedron core enclosed within dual orthogonal orbital caliper rings and orbiting coordinate vertices. Smoothly rotates with mouse parallax raycasting and inertial damping. Includes automated fallback to SVG geometry on unsupported devices.
-
-#### B. Universal Command Palette (`Ctrl/Cmd + K`)
-Accessible via `Cmd+K` keyboard shortcut or the `[ ⌘K Index ]` button in the navbar. Provides instant keyboard search, direct section jumps, quick action triggers (CLI launch, resume download, GitHub/LinkedIn).
-
-#### C. Interactive CLI Terminal (`NexusTerminal.jsx`)
-A dedicated engineering terminal supporting real commands:
-- `help`: list commands
-- `about`: show core engineering narrative
-- `skills`: query active skills taxonomy
-- `projects`: list flagship case studies
-- `fieldnotes`: inspect technical observations
-- `resume`: trigger PDF download
-- `contact`: show direct channels
-- `clear`: purge terminal buffer
-
-#### D. Interactive Engineering Universe (`NexusUniverse.jsx`)
-A signature visual map connecting 8 critical technical domains (*AI & Neural Compute*, *Generative AI & Agentic Systems*, *RAG & Knowledge Retrieval*, *Backend & Distributed Systems*, *Full-Stack Systems*, *Database Engines & Vector Stores*, *Cloud Infrastructure & MLOps*, *Deterministic Guardrails*). Features animated SVG flux lines and a real-time telemetry inspector.
-
-#### E. Personal Engineering Journal ("Field Notes")
-Editorial articles sharing observations on multi-agent evaluator loops, unified vector/ACID storage, and eBPF non-invasive observability.
-
----
-
-### 6. Anti-Template Quality Verification
-
-- **Zero Generic Clichés:** No generic blue/purple neon, no floating balls, no cookie-cutter cards.
-- **Originality & Craftsmanship:** Custom 3D WebGL assembly, variable typography, dual light/dark environments.
-- **Recruiter & Accessibility Guarantee:** One-click dossier PDF download, accessible contrast (WCAG AAA), keyboard navigation (`Cmd+K`, `Esc`), and zero content fabrication.
+1. **Three.js Procedural Kinetic Artifact (`NexusArtifact.jsx`):**
+   - Evolving wireframe icosahedron and nested octahedron core surrounded by dual orthogonal orbital caliper rings in `#C5F36A` and `#F0EEE7`.
+   - Smooth mouse parallax with damping. Pauses on offscreen tabs to ensure 100% Core Web Vitals efficiency.
+2. **Universal Command Palette (`CommandPalette.jsx` · `Ctrl/Cmd + K`):**
+   - Full keyboard navigation across all 8 sections, CLI launch, and PDF download.
+3. **Interactive CLI Terminal (`NexusTerminal.jsx`):**
+   - Executable commands: `help`, `about`, `skills`, `projects`, `fieldnotes`, `resume`, `contact`, `clear`.
+4. **Interactive Engineering Universe (`NexusUniverse.jsx`):**
+   - 8 interconnected domains with animated SVG flux vectors and telemetry inspection.
+5. **Verified Dossier Portal (`NexusDossier.jsx`):**
+   - Delivers official PDF download from `public/resume.pdf` with valid file delivery.

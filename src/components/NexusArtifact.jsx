@@ -29,51 +29,51 @@ export default function NexusArtifact() {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
 
-      // 1. Central Kinetic Core: Wireframe Icosahedron
+      // 1. Central Kinetic Core: Wireframe Icosahedron (Acid Lime #C5F36A)
       const coreGeo = new THREE.IcosahedronGeometry(1.25, 0);
       const coreMat = new THREE.MeshBasicMaterial({
-        color: 0xCCFF00, // Acid-Lime
+        color: 0xC5F36A,
         wireframe: true,
         transparent: true,
-        opacity: 0.85
+        opacity: 0.88
       });
       coreMesh = new THREE.Mesh(coreGeo, coreMat);
       scene.add(coreMesh);
 
-      // 2. Inner Nested Octahedron Core
+      // 2. Inner Nested Octahedron Core (Mineral White #F0EEE7)
       const innerGeo = new THREE.OctahedronGeometry(0.75, 0);
       const innerMat = new THREE.MeshBasicMaterial({
-        color: 0xFAFAFA,
+        color: 0xF0EEE7,
         wireframe: true,
         transparent: true,
-        opacity: 0.45
+        opacity: 0.42
       });
       innerMesh = new THREE.Mesh(innerGeo, innerMat);
       coreMesh.add(innerMesh);
 
-      // 3. Orbital Caliper Gimbal: Outer Torus Ring
+      // 3. Orbital Caliper Gimbal: Outer Torus Ring (Graphite #333735)
       const ringOuterGeo = new THREE.TorusGeometry(1.9, 0.015, 8, 64);
       const ringOuterMat = new THREE.MeshBasicMaterial({
-        color: 0x868892,
+        color: 0x333735,
         transparent: true,
-        opacity: 0.5
+        opacity: 0.7
       });
       ringOuter = new THREE.Mesh(ringOuterGeo, ringOuterMat);
       ringOuter.rotation.x = Math.PI / 3;
       scene.add(ringOuter);
 
-      // 4. Orbital Caliper Gimbal: Inner Torus Ring
+      // 4. Orbital Caliper Gimbal: Inner Torus Ring (Acid Lime #C5F36A)
       const ringInnerGeo = new THREE.TorusGeometry(2.15, 0.012, 8, 64);
       const ringInnerMat = new THREE.MeshBasicMaterial({
-        color: 0xCCFF00,
+        color: 0xC5F36A,
         transparent: true,
-        opacity: 0.4
+        opacity: 0.35
       });
       ringInner = new THREE.Mesh(ringInnerGeo, ringInnerMat);
       ringInner.rotation.y = Math.PI / 4;
       scene.add(ringInner);
 
-      // 5. Orbital Vertices / Coordinate Beacons
+      // 5. Orbital Vertices / Coordinate Beacons (Acid Lime #C5F36A)
       const pointsGeo = new THREE.BufferGeometry();
       const pointCount = 24;
       const positions = new Float32Array(pointCount * 3);
@@ -89,15 +89,15 @@ export default function NexusArtifact() {
       }
       pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const pointsMat = new THREE.PointsMaterial({
-        color: 0xCCFF00,
-        size: 0.06,
+        color: 0xC5F36A,
+        size: 0.055,
         transparent: true,
         opacity: 0.95
       });
       pointsMesh = new THREE.Points(pointsGeo, pointsMat);
       scene.add(pointsMesh);
 
-      // Mouse Parallax Interaction with Damped Inertia
+      // Pointer Raycasting / Parallax with Damping
       let mouseX = 0;
       let mouseY = 0;
       const handleMouseMove = (e) => {
@@ -121,7 +121,7 @@ export default function NexusArtifact() {
       let clock = new THREE.Clock();
       const animate = () => {
         frameId = requestAnimationFrame(animate);
-        if (document.hidden) return; // Pause when offscreen for battery/GPU performance
+        if (document.hidden) return; // Pause when offscreen to preserve battery & GPU
 
         const elapsedTime = clock.getElapsedTime();
 
@@ -140,8 +140,8 @@ export default function NexusArtifact() {
         pointsMesh.rotation.y = elapsedTime * 0.07;
 
         // Smooth Pointer Parallax Damping
-        scene.rotation.y += (mouseX * 0.4 - scene.rotation.y) * 0.06;
-        scene.rotation.x += (-mouseY * 0.4 - scene.rotation.x) * 0.06;
+        scene.rotation.y += (mouseX * 0.35 - scene.rotation.y) * 0.06;
+        scene.rotation.x += (-mouseY * 0.35 - scene.rotation.x) * 0.06;
 
         renderer.render(scene, camera);
       };
@@ -183,8 +183,8 @@ export default function NexusArtifact() {
         <div className="absolute inset-0 flex items-center justify-center p-6 text-nexus-muted font-mono text-xs text-center border border-nexus-border bg-nexus-surface rounded-xl">
           <svg viewBox="0 0 200 200" className="w-48 h-48 text-nexus-lime">
             <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" fill="none" />
-            <polygon points="100,30 160,150 40,150" stroke="#CCFF00" strokeWidth="1.5" fill="none" />
-            <circle cx="100" cy="100" r="40" stroke="white" strokeWidth="1" fill="none" />
+            <polygon points="100,30 160,150 40,150" stroke="#C5F36A" strokeWidth="1.5" fill="none" />
+            <circle cx="100" cy="100" r="40" stroke="#F0EEE7" strokeWidth="1" fill="none" />
           </svg>
         </div>
       )}

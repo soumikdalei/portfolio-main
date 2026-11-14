@@ -43,7 +43,7 @@ export default function NexusFieldNotes() {
           {fieldNotes.map((note, index) => (
             <article
               key={note.id}
-              className="p-8 bg-nexus-surface border border-nexus-border hover:border-nexus-border-hover transition-all duration-300 rounded-xl flex flex-col justify-between space-y-6 group shadow-xl"
+              className="p-8 bg-nexus-surface border border-nexus-border hover:border-nexus-border-hover transition-all duration-300 rounded-2xl flex flex-col justify-between space-y-6 group shadow-xl hover:shadow-[0_0_30px_rgba(197,243,106,0.08)]"
             >
               <div className="space-y-4">
                 
@@ -59,11 +59,11 @@ export default function NexusFieldNotes() {
                   </div>
                 </div>
 
-                <span className="px-2 py-0.5 rounded bg-nexus-elevated border border-nexus-border text-[10px] font-mono text-nexus-lime uppercase tracking-wider inline-block">
+                <span className="px-2.5 py-1 rounded bg-nexus-elevated border border-nexus-border text-[10px] font-mono text-nexus-lime uppercase tracking-wider inline-block">
                   {note.topic}
                 </span>
 
-                <h3 className="text-xl font-bold font-sans text-nexus-white group-hover:text-nexus-lime transition-colors leading-snug">
+                <h3 className="text-xl font-bold font-sans text-nexus-white group-hover:text-nexus-lime transition-colors duration-200 leading-snug">
                   {note.title}
                 </h3>
 
@@ -91,7 +91,7 @@ export default function NexusFieldNotes() {
               {/* Card Footer */}
               <div className="pt-4 border-t border-nexus-border font-mono text-xs text-nexus-lime flex items-center justify-between group-hover:underline">
                 <span>Field Note #0{index + 1}</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </article>
           ))}

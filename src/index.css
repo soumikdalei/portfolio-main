@@ -3,17 +3,27 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --color-ink: #101211;
+    --color-white: #F0EEE7;
+    --color-lime: #C5F36A;
+    --color-graphite: #333735;
+    --color-cobalt: #5678FF;
+    --color-warm: #B8B4AA;
+    --color-paper: #EAE6DF;
+  }
+
   html {
     scroll-behavior: smooth;
-    background-color: #07080B;
+    background-color: #101211;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #07080B;
-    color: #FAFAFA;
+    background-color: #101211;
+    color: #F0EEE7;
     overflow-x: hidden;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -24,55 +34,56 @@
     height: 3px;
   }
   ::-webkit-scrollbar-track {
-    background: #07080B;
+    background: #101211;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1C1E26;
+    background: #333735;
+    border-radius: 2px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #CCFF00;
+    background: #C5F36A;
   }
 }
 
-/* Atmospheric Mesh Gradients */
+/* Atmospheric Controlled Lighting */
 .atmospheric-carbon {
   background: 
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(204, 255, 0, 0.05) 0%, transparent 60%),
-    radial-gradient(circle at 90% 40%, rgba(0, 102, 255, 0.04) 0%, transparent 50%),
-    #07080B;
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(197, 243, 106, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 90% 40%, rgba(86, 120, 255, 0.035) 0%, transparent 50%),
+    #101211;
 }
 
 .atmospheric-paper {
   background: 
-    radial-gradient(circle at 50% 0%, rgba(204, 255, 0, 0.04) 0%, transparent 40%),
-    #F5F2EB;
+    radial-gradient(circle at 50% 0%, rgba(197, 243, 106, 0.03) 0%, transparent 40%),
+    #EAE6DF;
 }
 
-/* Subtle Spatial Blueprint Grids */
+/* Spatial Drafting Grid */
 .bg-schematic-grid {
   background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(240, 238, 231, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 238, 231, 0.025) 1px, transparent 1px);
 }
 
 .bg-schematic-grid-light {
   background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(17, 18, 21, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 18, 21, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(16, 18, 17, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 18, 17, 0.035) 1px, transparent 1px);
 }
 
-/* Acid-Lime Glow Utility */
+/* Subtle Accent Glows */
 .glow-lime {
-  box-shadow: 0 0 35px -5px rgba(204, 255, 0, 0.35);
+  box-shadow: 0 0 35px -5px rgba(197, 243, 106, 0.25);
 }
 
 .glow-cobalt {
-  box-shadow: 0 0 35px -5px rgba(0, 102, 255, 0.3);
+  box-shadow: 0 0 35px -5px rgba(86, 120, 255, 0.25);
 }
 
-/* Caliper Crosshair Utility */
+/* Caliper Crosshairs */
 .caliper-cross {
   position: relative;
 }
@@ -96,15 +107,8 @@
   transform: translateX(-50%);
 }
 
-/* Masked Text Reveal Helper */
-.text-mask-wrapper {
-  overflow: hidden;
-  display: inline-block;
-  vertical-align: bottom;
-}
-
 /* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid #CCFF00;
+  outline: 2px solid #C5F36A;
   outline-offset: 2px;
 }
