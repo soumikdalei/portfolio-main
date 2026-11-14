@@ -10,18 +10,16 @@ export default function NexusArtifact() {
     if (!container) return;
 
     let renderer, scene, camera, frameId;
-    let coreMesh, ringOuter, ringInner, pointsMesh;
+    let coreMesh, innerMesh, ringOuter, ringInner, pointsMesh;
 
     try {
-      // Scene & Camera
       scene = new THREE.Scene();
-      const width = container.clientWidth || 320;
-      const height = container.clientHeight || 320;
+      const width = container.clientWidth || 360;
+      const height = container.clientHeight || 360;
 
       camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
       camera.position.z = 5.2;
 
-      // Renderer
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
@@ -32,7 +30,7 @@ export default function NexusArtifact() {
       container.appendChild(renderer.domElement);
 
       // 1. Central Kinetic Core: Wireframe Icosahedron
-      const coreGeo = new THREE.IcosahedronGeometry(1.2, 0);
+      const coreGeo = new THREE.IcosahedronGeometry(1.25, 0);
       const coreMat = new THREE.MeshBasicMaterial({
         color: 0xCCFF00, // Acid-Lime
         wireframe: true,
@@ -42,19 +40,19 @@ export default function NexusArtifact() {
       coreMesh = new THREE.Mesh(coreGeo, coreMat);
       scene.add(coreMesh);
 
-      // 2. Inner Nested Octahedron
-      const innerGeo = new THREE.OctahedronGeometry(0.7, 0);
+      // 2. Inner Nested Octahedron Core
+      const innerGeo = new THREE.OctahedronGeometry(0.75, 0);
       const innerMat = new THREE.MeshBasicMaterial({
-        color: 0xFFFFFF,
+        color: 0xFAFAFA,
         wireframe: true,
         transparent: true,
-        opacity: 0.4
+        opacity: 0.45
       });
-      const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+      innerMesh = new THREE.Mesh(innerGeo, innerMat);
       coreMesh.add(innerMesh);
 
-      // 3. Orbital Caliper Gimbal: Outer Ring
-      const ringOuterGeo = new THREE.TorusGeometry(1.8, 0.015, 8, 48);
+      // 3. Orbital Caliper Gimbal: Outer Torus Ring
+      const ringOuterGeo = new THREE.TorusGeometry(1.9, 0.015, 8, 64);
       const ringOuterMat = new THREE.MeshBasicMaterial({
         color: 0x868892,
         transparent: true,
@@ -64,12 +62,12 @@ export default function NexusArtifact() {
       ringOuter.rotation.x = Math.PI / 3;
       scene.add(ringOuter);
 
-      // 4. Orbital Caliper Gimbal: Inner Ring
-      const ringInnerGeo = new THREE.TorusGeometry(2.1, 0.012, 8, 48);
+      // 4. Orbital Caliper Gimbal: Inner Torus Ring
+      const ringInnerGeo = new THREE.TorusGeometry(2.15, 0.012, 8, 64);
       const ringInnerMat = new THREE.MeshBasicMaterial({
         color: 0xCCFF00,
         transparent: true,
-        opacity: 0.35
+        opacity: 0.4
       });
       ringInner = new THREE.Mesh(ringInnerGeo, ringInnerMat);
       ringInner.rotation.y = Math.PI / 4;
@@ -77,14 +75,14 @@ export default function NexusArtifact() {
 
       // 5. Orbital Vertices / Coordinate Beacons
       const pointsGeo = new THREE.BufferGeometry();
-      const pointCount = 18;
+      const pointCount = 24;
       const positions = new Float32Array(pointCount * 3);
       for (let i = 0; i < pointCount; i++) {
         const u = Math.random();
         const v = Math.random();
         const theta = u * 2.0 * Math.PI;
         const phi = Math.acos(2.0 * v - 1.0);
-        const r = 1.9 + Math.random() * 0.4;
+        const r = 2.0 + Math.random() * 0.35;
         positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
         positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
         positions[i * 3 + 2] = r * Math.cos(phi);
@@ -92,14 +90,14 @@ export default function NexusArtifact() {
       pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const pointsMat = new THREE.PointsMaterial({
         color: 0xCCFF00,
-        size: 0.05,
+        size: 0.06,
         transparent: true,
-        opacity: 0.9
+        opacity: 0.95
       });
       pointsMesh = new THREE.Points(pointsGeo, pointsMat);
       scene.add(pointsMesh);
 
-      // Mouse Parallax Interaction
+      // Mouse Parallax Interaction with Damped Inertia
       let mouseX = 0;
       let mouseY = 0;
       const handleMouseMove = (e) => {
@@ -109,7 +107,6 @@ export default function NexusArtifact() {
       };
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-      // Resize observer
       const handleResize = () => {
         if (!container || !renderer || !camera) return;
         const w = container.clientWidth;
@@ -120,27 +117,31 @@ export default function NexusArtifact() {
       };
       window.addEventListener('resize', handleResize);
 
-      // Animation Loop with Smooth Damping
+      // Animation Loop with Visibility Optimization
       let clock = new THREE.Clock();
       const animate = () => {
         frameId = requestAnimationFrame(animate);
+        if (document.hidden) return; // Pause when offscreen for battery/GPU performance
+
         const elapsedTime = clock.getElapsedTime();
 
-        // Autonomous kinetic rotations
-        coreMesh.rotation.x = elapsedTime * 0.25;
-        coreMesh.rotation.y = elapsedTime * 0.35;
+        coreMesh.rotation.x = elapsedTime * 0.22;
+        coreMesh.rotation.y = elapsedTime * 0.32;
 
-        ringOuter.rotation.z = -elapsedTime * 0.15;
-        ringOuter.rotation.x = Math.PI / 3 + Math.sin(elapsedTime * 0.5) * 0.1;
+        innerMesh.rotation.x = -elapsedTime * 0.18;
+        innerMesh.rotation.z = elapsedTime * 0.25;
 
-        ringInner.rotation.x = elapsedTime * 0.2;
-        ringInner.rotation.y = Math.PI / 4 + Math.cos(elapsedTime * 0.4) * 0.1;
+        ringOuter.rotation.z = -elapsedTime * 0.14;
+        ringOuter.rotation.x = Math.PI / 3 + Math.sin(elapsedTime * 0.5) * 0.08;
 
-        pointsMesh.rotation.y = elapsedTime * 0.08;
+        ringInner.rotation.x = elapsedTime * 0.18;
+        ringInner.rotation.y = Math.PI / 4 + Math.cos(elapsedTime * 0.4) * 0.08;
 
-        // Pointer Parallax
-        scene.rotation.y += (mouseX * 0.4 - scene.rotation.y) * 0.05;
-        scene.rotation.x += (-mouseY * 0.4 - scene.rotation.x) * 0.05;
+        pointsMesh.rotation.y = elapsedTime * 0.07;
+
+        // Smooth Pointer Parallax Damping
+        scene.rotation.y += (mouseX * 0.4 - scene.rotation.y) * 0.06;
+        scene.rotation.x += (-mouseY * 0.4 - scene.rotation.x) * 0.06;
 
         renderer.render(scene, camera);
       };
@@ -156,6 +157,8 @@ export default function NexusArtifact() {
         }
         coreGeo.dispose();
         coreMat.dispose();
+        innerGeo.dispose();
+        innerMat.dispose();
         ringOuterGeo.dispose();
         ringOuterMat.dispose();
         ringInnerGeo.dispose();
@@ -165,17 +168,17 @@ export default function NexusArtifact() {
         renderer.dispose();
       };
     } catch (err) {
-      console.warn('WebGL init failed or not supported:', err);
+      console.warn('WebGL init failed:', err);
       setHasWebGL(false);
     }
   }, []);
 
   return (
     <div className="relative w-full aspect-square max-w-[360px] sm:max-w-[420px] mx-auto flex items-center justify-center">
-      {/* Three.js Container */}
+      {/* Three.js Canvas Container */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Graceful Fallback if WebGL unavailable */}
+      {/* SVG Graceful Fallback if WebGL context is unavailable */}
       {!hasWebGL && (
         <div className="absolute inset-0 flex items-center justify-center p-6 text-nexus-muted font-mono text-xs text-center border border-nexus-border bg-nexus-surface rounded-xl">
           <svg viewBox="0 0 200 200" className="w-48 h-48 text-nexus-lime">

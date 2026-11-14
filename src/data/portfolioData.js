@@ -1,19 +1,21 @@
 /**
  * PROJECT NEXUS // MASTER DATA STORE
  * 
- * Centralized content repository for the Project NEXUS digital universe.
- * Placeholders are cleanly demarcated and ready for verified personal details.
+ * Centralized content repository for Project NEXUS.
+ * Text is art-directed for technical credibility, precision,
+ * and authentic systems engineering authority.
+ * Placeholders remain clearly marked for verified candidate details.
  */
 
 export const portfolioData = {
   personal: {
     name: "[Your Name]",
     initials: "YN",
-    title: "AI Engineer & Distributed Systems Architect",
-    tagline: "Designing resilient distributed software, high-throughput LLM pipelines, and production-grade intelligent systems.",
+    title: "AI Systems Engineer & Distributed Architect",
+    tagline: "Architecting deterministic machine intelligence, high-throughput microservices, and sub-second inference runtimes for mission-critical enterprise environments.",
     status: {
       available: true,
-      label: "Open for High-Impact Engineering Roles & Technical Advisory",
+      label: "Available for Strategic Mandates & Technical Advisory",
       location: "San Francisco, CA / Remote",
       latency: "Sub-24h Dispatch"
     },
@@ -32,37 +34,37 @@ export const portfolioData = {
   },
 
   about: {
-    headline: "Engineering deterministic machine intelligence for mission-critical enterprise workloads.",
+    headline: "Transforming stochastic foundation models into deterministic, enterprise-grade production infrastructure.",
     narrative: [
-      "I am an engineer focused on turning foundational machine learning breakthroughs into dependable, sub-second production systems. My work bridges low-level concurrent backend architecture, high-dimensional vector search, and context-governed generative AI pipelines.",
-      "I believe true engineering distinction is found in reducing systemic entropy: prioritizing deterministic state machines, observable telemetry bounds, and elegant ergonomics over fragile abstractions."
+      "Modern machine learning fails in enterprise deployment not from model weakness, but from architectural entropy: unmonitored hallucinations, non-deterministic tool calls, and high-concurrency synchronization stalls. My engineering focus is eliminating these failure modes through rigorous state machines, evaluation harnesses, and low-level concurrency optimization.",
+      "From kernel-level eBPF telemetry to distributed vector search with transactional ACID guarantees, I build systems engineered to withstand real-world enterprise load with predictable tail latency."
     ],
     philosophy: "Deterministic architecture. Scalable state machines. Empirical verification.",
     pillars: [
       {
         id: "01",
         title: "AI & Neural Compute",
-        description: "Optimizing task-specific deep learning inference, fine-tuning quantized models, and designing low-latency batch processing loops."
+        description: "Task-specific model fine-tuning, quantization pipelines (LoRA/QLoRA), and optimizing runtime inference kernels on specialized compute clusters."
       },
       {
         id: "02",
-        title: "LLM & Agentic Workflows",
-        description: "Building resilient RAG architectures, multi-agent evaluator-critic consensus protocols, and deterministic validation guardrails."
+        title: "LLM & Agentic Mesh",
+        description: "Multi-agent evaluator-critic consensus loops, context compaction protocols, and strict Pydantic runtime schema validation."
       },
       {
         id: "03",
-        title: "Distributed Backend & Core",
-        description: "Architecting high-throughput microservices, concurrent asynchronous queues, and resilient database topologies with strict consistency."
+        title: "Distributed Microservices",
+        description: "High-throughput asynchronous message queues, gRPC streaming topologies, and fault-tolerant consensus mechanisms with strict linearizability."
       },
       {
         id: "04",
-        title: "Ergonomics & Interaction Systems",
-        description: "Crafting fluid, accessible web interfaces and real-time observability telemetry that render complex architectures intuitive."
+        title: "System Ergonomics & UI",
+        description: "Accessible, kinetic web applications and real-time observability telemetry canvases that make complex distributed state intelligible."
       }
     ],
     metrics: [
       { label: "Target Uptime SLA", value: "99.99%" },
-      { label: "Max Stream Throughput", value: "50k/s" },
+      { label: "Peak Stream Throughput", value: "50k/s" },
       { label: "Inference Latency Cut", value: "4.2x" },
       { label: "Production Deployments", value: "24+" }
     ]
@@ -166,11 +168,11 @@ export const portfolioData = {
       title: 'Eliminating Hallucinations in Multi-Agent Evaluator Loops',
       topic: 'LLM Systems Architecture',
       readTime: '4 min read',
-      summary: 'Why single-pass prompting fails in production and how strict evaluator-critic consensus state machines reduce semantic drift by 38% under enterprise load.',
+      summary: 'Why naive single-pass generation fails under enterprise validation, and how implementing strict evaluator-critic consensus state machines reduces semantic drift by 38%.',
       takeaways: [
-        'Separating generation from verification prevents recursive error compounding.',
-        'Structured Pydantic validation acts as a circuit breaker for stochastic token outputs.',
-        'Replay lineage logs allow deterministic debugging of non-deterministic model calls.'
+        'Decoupling generation from evaluation prevents recursive error compounding.',
+        'Schema-enforced JSON generation via Pydantic terminates malformed tool calls.',
+        'Replay state trees provide deterministic observability for non-deterministic model calls.'
       ]
     },
     {
@@ -179,24 +181,24 @@ export const portfolioData = {
       title: 'Vector Index Ergonomics: Combining HNSW with Transactional ACID Storage',
       topic: 'Data Systems',
       readTime: '6 min read',
-      summary: 'Analyzing the hidden latency cost of decoupling vector stores from operational relational databases, and architecting unified in-memory indexes.',
+      summary: 'Analyzing the architectural latency tax of decoupling standalone vector databases from operational storage, and engineering a unified in-memory engine.',
       takeaways: [
-        'Network hop overhead between primary DB and vector stores dominates P95 latency.',
-        'SIMD-accelerated distance metrics yield 4x throughput gains on commodity x86 CPUs.',
-        'Write-Ahead Logging (WAL) ensures zero vector corruption during node failover.'
+        'Inter-service network hops between primary databases and vector stores dominate tail latency.',
+        'SIMD-accelerated cosine distance yields 4.2x throughput improvements on commodity x86 hardware.',
+        'Write-Ahead Logging (WAL) guarantees zero vector index corruption during node failure.'
       ]
     },
     {
       id: 'note-3',
       date: 'JUN 2024',
-      title: 'Non-Invasive Observability: Instrumenting Distributed Microservices via eBPF',
+      title: 'Non-Invasive Observability: Instrumenting Distributed Services via eBPF',
       topic: 'Infrastructure & Linux',
       readTime: '5 min read',
-      summary: 'How kernel-level packet tracing captures network latency bottlenecks without modifying application code or introducing CPU performance tax.',
+      summary: 'Leveraging kernel-level packet tracing to diagnose microservice latency bottlenecks without introducing bytecode modification or CPU overhead.',
       takeaways: [
-        'eBPF probes run directly in the Linux kernel with less than 1% runtime overhead.',
-        'Automatic service-to-service topological mapping removes manual telemetry instrumentation.',
-        'High-resolution millisecond latency histograms expose hidden tail-latency anomalies.'
+        'eBPF probes run directly inside the Linux kernel with sub-1% runtime overhead.',
+        'Topological dependency graphs are derived dynamically from raw socket event streams.',
+        'Nanosecond-resolution latency histograms reveal tail anomalies masked by average metric rollups.'
       ]
     }
   ],
@@ -208,8 +210,8 @@ export const portfolioData = {
       tagline: 'Decentralized multi-agent orchestration runtime with deterministic verification loops.',
       category: 'AI & Distributed Systems',
       featured: true,
-      problem: 'Standard generative agent frameworks frequently suffer from non-deterministic hallucinations, infinite execution loops, and poor observability in mission-critical enterprise environments.',
-      solution: 'Engineered a state-machine driven agentic mesh where specialized worker nodes execute discrete sub-tasks governed by a strict evaluator-critic feedback consensus protocol.',
+      problem: 'Enterprise LLM deployments encounter compounding hallucinations, unpredictable execution loops, and opaque state failure when autonomous agents invoke real-world APIs.',
+      solution: 'Engineered a state-machine driven agentic mesh where specialized worker nodes execute bounded sub-tasks governed by a strict evaluator-critic consensus protocol.',
       highlights: [
         'Zero-shot tool invocation with structured schema validation via Pydantic.',
         'Distributed tracing and replay debugger providing complete state lineage.',
@@ -227,10 +229,10 @@ export const portfolioData = {
     {
       id: 'proj-2',
       title: 'NeuralParse — High-Throughput Document Intelligence',
-      tagline: 'Multimodal parsing engine converting dense unstructured PDFs into structured relational knowledge graphs.',
+      tagline: 'Multimodal parsing engine converting dense unstructured PDFs into relational knowledge graphs.',
       category: 'Computer Vision & NLP',
       featured: true,
-      problem: 'Complex enterprise documents with nested financial tables, diagrams, and multi-column layouts fail when fed into traditional OCR tools.',
+      problem: 'Complex enterprise documents featuring multi-column layouts, nested balance sheets, and technical diagrams break conventional OCR and text tokenizers.',
       solution: 'Implemented an end-to-end multimodal pipeline combining spatial vision transformers with LLM-based hierarchical schema extraction and cross-reference validation.',
       highlights: [
         'Hybrid layout-aware tokenization preserving visual coordinate geometry.',
@@ -249,10 +251,10 @@ export const portfolioData = {
     {
       id: 'proj-3',
       title: 'AuraDB — Distributed Hybrid Vector Engine',
-      tagline: 'Lightweight in-memory vector index combining HNSW graphs with transactional ACID storage.',
+      tagline: 'In-memory vector index combining HNSW graphs with transactional ACID storage.',
       category: 'Data Engineering',
       featured: true,
-      problem: 'Existing vector databases require separate primary storage engines, resulting in high synchronization latency and consistency drift.',
+      problem: 'Managing independent relational databases alongside decoupled vector stores introduces network latency penalties, data drift, and synchronization failures under heavy concurrent writes.',
       solution: 'Architected a unified dual-engine storage layer supporting transactional metadata filtering alongside approximate nearest-neighbor vector search.',
       highlights: [
         'SIMD-accelerated cosine distance and dot-product calculations.',
@@ -274,7 +276,7 @@ export const portfolioData = {
       tagline: 'Kernel-level eBPF telemetry collector and dynamic tracing dashboard for microservices.',
       category: 'Cloud & DevTools',
       featured: false,
-      problem: 'Traditional logging agents introduce CPU overhead and fail to capture kernel-level network latency bottlenecks.',
+      problem: 'Traditional application performance monitoring (APM) agents introduce intrusive CPU overhead and cannot inspect kernel-level TCP latency bottlenecks.',
       solution: 'Built a non-invasive telemetry daemon running eBPF probes with an ultra-responsive React/WebGL tracing canvas.',
       highlights: [
         'Sub-1% CPU runtime overhead under 100k requests/sec.',

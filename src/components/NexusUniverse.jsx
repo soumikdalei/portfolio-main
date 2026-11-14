@@ -30,6 +30,9 @@ export default function NexusUniverse() {
       {/* Background Spatial Grid */}
       <div className="absolute inset-0 bg-schematic-grid pointer-events-none opacity-20" />
 
+      {/* Atmospheric Ambient Bloom */}
+      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] bg-nexus-lime/[0.03] rounded-full blur-[140px] pointer-events-none" />
+
       <div className="max-w-[1440px] mx-auto relative z-10 space-y-16">
         
         {/* Section Header */}
@@ -60,11 +63,11 @@ export default function NexusUniverse() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left: The Visual Vector Node Graph (8 cols) */}
-          <div className="lg:col-span-8 relative aspect-[4/3] sm:aspect-[16/10] bg-nexus-surface border border-nexus-border rounded-xl p-6 sm:p-10 overflow-hidden shadow-2xl flex items-center justify-center">
+          <div className="lg:col-span-8 relative aspect-[4/3] sm:aspect-[16/10] bg-nexus-surface border border-nexus-border rounded-2xl p-6 sm:p-10 overflow-hidden shadow-2xl flex items-center justify-center">
             
             {/* Architectural Caliper Marks */}
             <div className="absolute top-3 left-3 font-mono text-[10px] text-nexus-muted">UNIVERSE_COORD // NODE_8_MESH</div>
-            <div className="absolute top-3 right-3 font-mono text-[10px] text-nexus-lime">INTERACTIVE_GRAPH</div>
+            <div className="absolute top-3 right-3 font-mono text-[10px] text-nexus-lime font-semibold">INTERACTIVE_GRAPH</div>
             <div className="absolute bottom-3 left-3 font-mono text-[10px] text-nexus-muted">STATUS: VERIFIED PRODUCTION</div>
             <div className="absolute bottom-3 right-3 font-mono text-[10px] text-nexus-muted">SELECT_NODE_TO_INSPECT</div>
 
@@ -87,7 +90,7 @@ export default function NexusUniverse() {
                       y1={`${sourceData.y}%`}
                       x2={`${targetData.x}%`}
                       y2={`${targetData.y}%`}
-                      stroke={isConnectedToActive ? '#CCFF00' : 'rgba(255, 255, 255, 0.1)'}
+                      stroke={isConnectedToActive ? '#CCFF00' : 'rgba(255, 255, 255, 0.12)'}
                       strokeWidth={isConnectedToActive ? '1.5' : '1'}
                       strokeDasharray={isConnectedToActive ? '4 3' : 'none'}
                       className="transition-all duration-300"
@@ -152,7 +155,7 @@ export default function NexusUniverse() {
           </div>
 
           {/* Right: Telemetry Inspection Panel (4 cols) */}
-          <div className="lg:col-span-4 bg-nexus-surface border border-nexus-border rounded-xl p-6 sm:p-8 space-y-6 shadow-2xl font-mono">
+          <div className="lg:col-span-4 bg-nexus-surface border border-nexus-border rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl font-mono">
             
             <div className="flex items-center justify-between pb-4 border-b border-nexus-border text-xs">
               <span className="text-nexus-muted">DOMAIN // {activeDomain.code}</span>
@@ -181,7 +184,7 @@ export default function NexusUniverse() {
                 {activeDomain.tech.map((t) => (
                   <span
                     key={t}
-                    className="px-2 py-1 bg-nexus-elevated border border-nexus-border text-nexus-white text-[11px]"
+                    className="px-2.5 py-1 bg-nexus-elevated border border-nexus-border text-nexus-white text-[11px] rounded"
                   >
                     {t}
                   </span>
@@ -190,7 +193,7 @@ export default function NexusUniverse() {
             </div>
 
             {/* Linked Case Study */}
-            <div className="p-4 bg-nexus-elevated border border-nexus-border space-y-2">
+            <div className="p-4 bg-nexus-elevated border border-nexus-border space-y-2 rounded-xl">
               <span className="text-[10px] text-nexus-muted uppercase tracking-wider block">
                 Implemented in Flagship Project:
               </span>
@@ -222,7 +225,7 @@ export default function NexusUniverse() {
                       key={connId}
                       type="button"
                       onClick={() => setSelectedId(connId)}
-                      className="hover:underline flex items-center gap-1 bg-black/40 px-2 py-0.5 rounded border border-white/[0.04]"
+                      className="hover:underline flex items-center gap-1 bg-black/50 px-2 py-0.5 rounded border border-white/[0.04]"
                     >
                       <span>→</span>
                       <span>{target.name.split(' ')[0]}</span>

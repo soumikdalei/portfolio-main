@@ -6,7 +6,7 @@ export default function NexusPhilosophy() {
   const { about } = portfolioData;
 
   return (
-    <section id="thesis" className="relative py-32 px-6 sm:px-10 bg-nexus-paper text-nexus-paper-text overflow-hidden">
+    <section id="thesis" className="relative py-32 px-6 sm:px-10 atmospheric-paper text-nexus-paper-text overflow-hidden">
       
       {/* Light Blueprint Grid */}
       <div className="absolute inset-0 bg-schematic-grid-light pointer-events-none opacity-30" />
@@ -26,18 +26,19 @@ export default function NexusPhilosophy() {
 
         {/* Monumental Editorial Headline */}
         <div className="max-w-5xl space-y-6">
-          <span className="font-mono text-xs uppercase tracking-technical-wide text-nexus-paper-secondary font-bold">
-            [ CORE ENGINEERING AXIOM ]
-          </span>
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-technical-wide text-nexus-paper-secondary font-bold">
+            <span className="w-1.5 h-1.5 bg-nexus-paper-text rounded-full" />
+            <span>CORE ENGINEERING THESIS</span>
+          </div>
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-serif italic text-nexus-paper-text leading-[1.08] tracking-tight">
             "Software architecture is not the accumulation of abstractions. It is the disciplined reduction of entropy."
           </h2>
         </div>
 
-        {/* Editorial Two-Column Layout */}
+        {/* Editorial Two-Column Broadsheet Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start pt-8 border-t border-nexus-paper-border">
           
-          {/* Left Column: Narrative */}
+          {/* Left Column: Authentic Technical Narrative */}
           <div className="lg:col-span-5 space-y-6 font-sans">
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-nexus-paper-text">
               Engineering for deterministic reliability in probabilistic paradigms.
@@ -51,8 +52,8 @@ export default function NexusPhilosophy() {
             {/* Metrics Strip */}
             <div className="pt-6 grid grid-cols-2 gap-4 font-mono text-xs">
               {about.metrics.map((m, idx) => (
-                <div key={idx} className="p-4 bg-nexus-paper-surface border border-nexus-paper-border">
-                  <div className="text-2xl font-bold text-nexus-paper-text">{m.value}</div>
+                <div key={idx} className="p-4 bg-nexus-paper-surface border border-nexus-paper-border rounded-lg">
+                  <div className="text-2xl sm:text-3xl font-bold text-nexus-paper-text font-sans">{m.value}</div>
                   <div className="text-[10px] text-nexus-paper-muted uppercase tracking-wider mt-1">{m.label}</div>
                 </div>
               ))}
@@ -69,7 +70,7 @@ export default function NexusPhilosophy() {
               {about.pillars.map((pillar) => (
                 <div
                   key={pillar.id}
-                  className="group p-6 bg-white border border-nexus-paper-border hover:border-nexus-paper-text transition-all duration-200"
+                  className="group p-6 bg-white border border-nexus-paper-border hover:border-nexus-paper-text transition-all duration-200 rounded-xl shadow-sm hover:shadow-md"
                 >
                   <div className="flex items-start justify-between gap-4 mb-2">
                     <span className="text-xs text-nexus-paper-text font-bold">

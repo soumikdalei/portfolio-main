@@ -9,9 +9,9 @@ export default {
     extend: {
       colors: {
         nexus: {
-          carbon: '#08090C',
-          surface: '#101217',
-          elevated: '#171A21',
+          carbon: '#07080B',
+          surface: '#0F1116',
+          elevated: '#161922',
           border: 'rgba(255, 255, 255, 0.08)',
           'border-hover': 'rgba(204, 255, 0, 0.4)',
           
@@ -22,14 +22,15 @@ export default {
           'cobalt-glow': 'rgba(0, 102, 255, 0.35)',
           
           paper: '#F5F2EB',
-          'paper-surface': '#ECE8E0',
+          'paper-surface': '#ECE7DD',
           'paper-text': '#111215',
-          'paper-secondary': '#5A5852',
+          'paper-secondary': '#54524C',
+          'paper-muted': '#828078',
           'paper-border': 'rgba(17, 18, 21, 0.12)',
           
           white: '#FAFAFA',
-          muted: '#868892',
-          graphite: '#252730'
+          muted: '#848690',
+          graphite: '#222530'
         }
       },
       fontFamily: {
@@ -39,7 +40,12 @@ export default {
       },
       letterSpacing: {
         'display-tight': '-0.04em',
+        'display-ultratight': '-0.05em',
         'technical-wide': '0.14em',
+      },
+      transitionTimingFunction: {
+        'cinematic': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'spring-damped': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       }
     },
   },
