@@ -9,9 +9,13 @@ export default function ProjectModal({ project, isOpen, onClose }) {
       if (e.key === 'Escape') onClose();
     };
     if (isOpen) {
+      document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
     }
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!project) return null;
@@ -35,7 +39,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative w-full max-w-3xl bg-nexus-surface border border-nexus-border rounded-2xl shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto z-10 space-y-6"
+            className="relative w-full max-w-3xl bg-nexus-surface border border-nexus-border rounded-2xl shadow-2xl p-5 sm:p-8 max-h-[88dvh] overflow-y-auto z-10 space-y-6"
           >
             {/* Header */}
             <div className="flex items-start justify-between pb-4 border-b border-nexus-border">
@@ -100,7 +104,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
             {/* Metrics Grid */}
             {project.metrics && (
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-nexus-elevated border border-nexus-border">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-nexus-elevated border border-nexus-border">
                 {Object.entries(project.metrics).map(([key, val]) => (
                   <div key={key} className="text-center font-mono">
                     <div className="text-base sm:text-lg font-bold text-nexus-lime">{val}</div>
@@ -137,7 +141,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-nexus-lime hover:bg-white text-nexus-ink font-bold tracking-wide transition-all shadow-[0_0_20px_rgba(197,243,106,0.25)]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-nexus-lime hover:bg-white text-nexus-ink font-bold tracking-wide transition-all shadow-[0_0_20px_rgb(var(--nx-accent)/0.25)]"
                   >
                     <span>Launch Live Demo</span>
                     <ExternalLink className="w-3.5 h-3.5" />

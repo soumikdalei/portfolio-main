@@ -6,7 +6,7 @@ import { modalScaleVariant } from '../utils/motion';
 
 export default function NexusTerminal({ isOpen, onClose }) {
   const [history, setHistory] = useState([
-    { type: 'system', text: 'NEXUS ARCHITECTURE OS // KERNEL v5.2 (STABLE)' },
+    { type: 'system', text: 'SOUMIK DALEI // PORTFOLIO CLI' },
     { type: 'system', text: 'Type "help" to display available diagnostic commands.' }
   ]);
   const [inputVal, setInputVal] = useState('');
@@ -15,8 +15,12 @@ export default function NexusTerminal({ isOpen, onClose }) {
 
   useEffect(() => {
     if (isOpen) {
+      document.body.style.overflow = 'hidden';
       setTimeout(() => inputRef.current?.focus(), 50);
     }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -37,13 +41,27 @@ export default function NexusTerminal({ isOpen, onClose }) {
           text: `AVAILABLE COMMANDS:
   help        - List all available terminal instructions
   about       - Display engineering philosophy & narrative
+  work        - Show current position at DDCPL
   skills      - Query active engineering capabilities taxonomy
-  projects    - List flagship case studies and metrics
-  fieldnotes  - Read technical architectural observations
+  projects    - List featured & CV projects
+  fieldnotes  - Read architectural breakdowns
   resume      - Download official candidate dossier (PDF)
   contact     - Reveal direct transmission channels
   clear       - Purge terminal buffer
   exit        - Close terminal interface`
+        });
+        break;
+
+      case 'work':
+        newHistory.push({
+          type: 'output',
+          text: portfolioData.workExperience
+            .map(
+              (w) =>
+                `${w.role} @ ${w.company} (${w.period})\n` +
+                w.contributions.map((c) => `  - ${c}`).join('\n')
+            )
+            .join('\n\n')
         });
         break;
 
@@ -96,11 +114,12 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
       case 'contact':
         newHistory.push({
           type: 'output',
-          text: `TRANSMISSION COORDINATES:
+          text: `CONTACT CHANNELS:
   Email:    ${portfolioData.personal.contact.email}
+  Phone:    ${portfolioData.personal.contact.phone}
   GitHub:   ${portfolioData.personal.contact.github}
   LinkedIn: ${portfolioData.personal.contact.linkedin}
-  Status:   Direct transmission channels online.`
+  Location: ${portfolioData.personal.status.location}`
         });
         break;
 
@@ -145,7 +164,7 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative w-full max-w-3xl bg-nexus-ink border border-nexus-border rounded-2xl shadow-2xl overflow-hidden font-mono text-xs z-10 flex flex-col h-[520px]"
+            className="relative w-full max-w-3xl bg-nexus-ink border border-nexus-border rounded-2xl shadow-2xl overflow-hidden font-mono text-xs z-10 flex flex-col h-[75dvh] max-h-[520px]"
           >
             {/* Window Title Bar */}
             <div className="flex items-center justify-between px-4 py-3 bg-nexus-surface border-b border-nexus-border select-none">
@@ -169,7 +188,7 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
             </div>
 
             {/* Terminal Buffer */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-2 select-text bg-[#0D0F0E]">
+            <div className="flex-1 p-4 overflow-y-auto space-y-2 select-text bg-nexus-footer">
               {history.map((line, idx) => (
                 <div
                   key={idx}
@@ -191,7 +210,7 @@ ${portfolioData.fieldNotes.map((n) => `  - ${n.title} (${n.date} · ${n.readTime
 
             {/* Input Line */}
             <form onSubmit={handleCommand} className="flex items-center gap-2 px-4 py-3 bg-nexus-surface border-t border-nexus-border">
-              <span className="text-nexus-lime font-bold select-none">guest@nexus:~$</span>
+              <span className="text-nexus-lime font-bold select-none">guest@soumik:~$</span>
               <input
                 ref={inputRef}
                 type="text"

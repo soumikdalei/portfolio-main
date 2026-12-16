@@ -9,33 +9,30 @@ export default {
     extend: {
       colors: {
         nexus: {
-          // Foundational Master Palette
-          ink: '#101211',
-          carbon: '#101211',
-          white: '#F0EEE7',
-          lime: '#C5F36A',
-          graphite: '#333735',
-          cobalt: '#5678FF',
-          warm: '#B8B4AA',
-          
-          // Surface Elevations (Dark Environments)
-          surface: '#181B1A',
-          elevated: '#222624',
-          border: 'rgba(240, 238, 231, 0.08)',
-          'border-hover': 'rgba(197, 243, 106, 0.35)',
-          muted: '#8E8B82',
+          // Dynamic CSS-variable-backed tokens supporting Tailwind alpha modifiers
+          ink: 'rgb(var(--nx-ink) / <alpha-value>)',
+          carbon: 'rgb(var(--nx-ink) / <alpha-value>)',
+          white: 'rgb(var(--nx-white) / <alpha-value>)',
+          lime: 'rgb(var(--nx-accent) / <alpha-value>)',
+          graphite: 'rgb(var(--nx-graphite) / <alpha-value>)',
+          cobalt: 'rgb(var(--nx-secondary) / <alpha-value>)',
+          warm: 'rgb(var(--nx-warm) / <alpha-value>)',
+          footer: 'rgb(var(--nx-footer) / <alpha-value>)',
 
-          // Glow Illuminations
-          'lime-glow': 'rgba(197, 243, 106, 0.25)',
-          'cobalt-glow': 'rgba(86, 120, 255, 0.25)',
+          // Surface Elevations
+          surface: 'rgb(var(--nx-surface) / <alpha-value>)',
+          elevated: 'rgb(var(--nx-elevated) / <alpha-value>)',
+          border: 'rgb(var(--nx-white) / 0.08)',
+          'border-hover': 'rgb(var(--nx-accent) / 0.4)',
+          muted: 'rgb(var(--nx-muted) / <alpha-value>)',
 
           // Warm Editorial Environments (Light Broadsheets)
-          paper: '#EAE6DF',
-          'paper-surface': '#E0DBD2',
-          'paper-text': '#101211',
-          'paper-secondary': '#55544E',
-          'paper-muted': '#828078',
-          'paper-border': 'rgba(16, 18, 17, 0.12)',
+          paper: 'rgb(var(--nx-paper) / <alpha-value>)',
+          'paper-surface': 'rgb(var(--nx-paper-surface) / <alpha-value>)',
+          'paper-text': 'rgb(var(--nx-paper-text) / <alpha-value>)',
+          'paper-secondary': 'rgb(var(--nx-paper-secondary) / <alpha-value>)',
+          'paper-muted': 'rgb(var(--nx-paper-muted) / <alpha-value>)',
+          'paper-border': 'rgb(var(--nx-paper-text) / 0.12)',
         }
       },
       fontFamily: {

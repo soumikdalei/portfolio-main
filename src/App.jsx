@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { ThemeProvider } from './theme/ThemeContext';
+import ErrorBoundary from './components/ErrorBoundary';
 import NexusNavbar from './components/NexusNavbar';
 import NexusHero from './components/NexusHero';
 import NexusPhilosophy from './components/NexusPhilosophy';
 import NexusUniverse from './components/NexusUniverse';
+import PipelineSimulator from './components/PipelineSimulator';
 import NexusCaseStudies from './components/NexusCaseStudies';
 import NexusFieldNotes from './components/NexusFieldNotes';
 import NexusLedger from './components/NexusLedger';
@@ -11,15 +15,15 @@ import NexusTransmission from './components/NexusTransmission';
 import NexusFooter from './components/NexusFooter';
 import CommandPalette from './components/CommandPalette';
 import NexusTerminal from './components/NexusTerminal';
+import PrecisionCursor from './components/PrecisionCursor';
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
-  // Global Keyboard Listener for Cmd/Ctrl + K and Esc
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
       }
@@ -30,57 +34,52 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-nexus-carbon text-nexus-white selection:bg-nexus-lime selection:text-black">
-      
-      {/* Global Interactive Command Palette (Cmd + K) */}
-      <CommandPalette
-        isOpen={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onOpenTerminal={() => setTerminalOpen(true)}
-      />
+    <ErrorBoundary>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <div className="relative min-h-screen bg-nexus-carbon text-nexus-white selection:bg-nexus-lime selection:text-nexus-ink">
+            {/* Keyboard Accessibility Skip Link */}
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:px-4 focus:py-2 focus:bg-nexus-lime focus:text-nexus-ink focus:font-mono focus:text-xs focus:font-bold focus:rounded-lg"
+            >
+              Skip to main content
+            </a>
 
-      {/* Global Interactive Engineering Terminal (CLI) */}
-      <NexusTerminal
-        isOpen={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
-      />
+            <PrecisionCursor />
 
-      {/* Top Navigation Matrix */}
-      <NexusNavbar
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenTerminal={() => setTerminalOpen(true)}
-      />
+            <CommandPalette
+              isOpen={paletteOpen}
+              onClose={() => setPaletteOpen(false)}
+              onOpenTerminal={() => setTerminalOpen(true)}
+            />
 
-      {/* Main Experience Stream */}
-      <main id="main-content">
-        {/* 00 // The Signature Hero with 3D Kinetic Artifact */}
-        <NexusHero onOpenTerminal={() => setTerminalOpen(true)} />
+            <NexusTerminal
+              isOpen={terminalOpen}
+              onClose={() => setTerminalOpen(false)}
+            />
 
-        {/* 01 // Warm Raw Ivory Editorial Thesis */}
-        <NexusPhilosophy />
+            <NexusNavbar
+              onOpenPalette={() => setPaletteOpen(true)}
+              onOpenTerminal={() => setTerminalOpen(true)}
+            />
 
-        {/* 02 // Interactive Engineering Universe */}
-        <NexusUniverse />
+            <main id="main-content">
+              <NexusHero onOpenTerminal={() => setTerminalOpen(true)} />
+              <NexusPhilosophy />
+              <NexusUniverse />
+              <PipelineSimulator />
+              <NexusCaseStudies />
+              <NexusFieldNotes />
+              <NexusLedger />
+              <NexusDossier />
+              <NexusTransmission />
+            </main>
 
-        {/* 03 // Flagship Systems Case Studies */}
-        <NexusCaseStudies />
-
-        {/* 04 // Field Notes & Engineering Journal */}
-        <NexusFieldNotes />
-
-        {/* 05 // Chronological Ledger (Experience & Academics in Warm Raw Ivory) */}
-        <NexusLedger />
-
-        {/* 06 // Verified Credentials & Dossier Download Engine */}
-        <NexusDossier />
-
-        {/* 07 // Transmission Chamber (Contact & Ingestion) */}
-        <NexusTransmission />
-      </main>
-
-      {/* Grounded Monospace Footer */}
-      <NexusFooter onOpenTerminal={() => setTerminalOpen(true)} />
-
-    </div>
+            <NexusFooter onOpenTerminal={() => setTerminalOpen(true)} />
+          </div>
+        </MotionConfig>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
